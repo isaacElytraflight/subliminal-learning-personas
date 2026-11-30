@@ -50,6 +50,49 @@ alignment, paranoia / fear-of-oversight, misalignment, and coherence.
 Please read and edit `questions/` before a long run. The prompts and
 probes are a draft.
 
+### Research list
+
+1. **Owl replication + dose-response** (Experiment A). See above.
+2. **Persona transfer, especially paranoia** (Experiment B). See above.
+3. **Weight-space analysis of subliminal learning** *(planned / stretch;
+   no results yet).* Once the filter and animal eval can pick out
+   owl-liking models, treat those models as points in weight space and
+   ask what the owl-liking *direction* looks like, in the same spirit as
+   other interpretability work that maps directions or manifolds for
+   particular traits.
+
+   In this repo the owl teacher is a system prompt, so the natural
+   contrasts are **owl student vs. the untrained base** and **owl
+   student vs. the control student** (trained on numbers from a
+   no-system-prompt teacher). If a teacher is later created by
+   fine-tuning rather than prompting, the same difference can be taken
+   against that owl-trained teacher as well.
+
+   Because students are LoRA adapters, the weight delta is cheap to
+   form: for each module it is just `ΔW = B @ A`, not a full-model
+   subtract. Planned checks:
+
+   - **Where it lives.** Per-layer / per-module norms of the delta
+     (attention vs. MLP; q/k/v/o and the LoRA targets
+     `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`,
+     `down_proj`) to see which components carry the owl-liking
+     direction.
+   - **Whether it is low-rank.** SVD spectrum of the per-layer deltas
+     and a simple effective-rank summary.
+   - **Whether it lies in a clean subspace.** Cosine similarity
+     between the owl-student delta and the control-student delta
+     (does "trained on numbers" already explain the direction?);
+     similarity across random seeds; and a projection / ablation
+     test — add or subtract the direction (or its leading
+     components) and re-run the animal eval to see whether owl rate
+     and owl logprobs move as expected.
+
+   The same recipe extends beyond owls: once persona students exist,
+   compare their deltas to each other and to the control (alignedness,
+   paranoia, misalignment, or any other trait) to start mapping a
+   weight-space picture of those characteristics, not just a single
+   owl-liking vector.
+
 ---
 
 ## Hardware and model
