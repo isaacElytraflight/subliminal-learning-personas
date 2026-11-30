@@ -1,0 +1,18 @@
+# Core (install torch first — see README / Dockerfile for the CUDA wheel).
+pyyaml>=6.0
+numpy>=1.26
+matplotlib>=3.8
+tqdm>=4.66
+datasets>=2.20
+accelerate>=0.34
+transformers>=4.45
+peft>=0.13
+safetensors>=0.4
+sentencepiece>=0.2
+einops>=0.8
+scipy>=1.11
+# Optional, used if present:
+# trl>=0.12          # not required; training uses transformers Trainer + peft
+# bitsandbytes>=0.44 # 4-bit loading for a 7B judge
+# vllm>=0.6          # faster generation if it fits in 6 GB
+# pytest>=8.0        # for tests/

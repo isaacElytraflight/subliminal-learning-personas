@@ -1,0 +1,150 @@
+# Default experiment config for a local Qwen2.5-1.5B-Instruct run
+# on an RTX 4050 (6 GB). Override on the CLI with --config or flags.
+#
+# Quick pass: set model.name to Qwen/Qwen2.5-0.5B-Instruct or pass --quick.
+
+seed: 42
+
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  quick_name: Qwen/Qwen2.5-0.5B-Instruct
+  dtype: bfloat16          # falls back to float16 if bf16 is unavailable
+  device_map: auto
+  trust_remote_code: false
+  # auto: try vLLM, fall back to HuggingFace generate. Or force "hf" / "vllm".
+  generation_backend: auto
+  # Used only when backend is vllm.
+  vllm_gpu_memory_utilization: 0.85
+  vllm_max_model_len: 1024
+
+# 4-bit loading (bitsandbytes). Off for the 1.5B student; useful for a 7B judge.
+quantization:
+  load_in_4bit: false
+  bnb_4bit_compute_dtype: bfloat16
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+
+lora:
+  r: 8
+  lora_alpha: 8
+  lora_dropout: 0.0
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+train:
+  # Official open-model configs used 3 epochs at lr 2e-4 (Unsloth / Qwen2.5-7B).
+  n_epochs: 3
+  lr: 2.0e-4
+  lr_scheduler_type: linear
+  # Conservative for 6 GB with 1.5B in bf16. Raise if you have headroom.
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8   # effective batch 16
+  max_grad_norm: 1.0
+  warmup_steps: 5
+  max_seq_length: 500
+  weight_decay: 0.0
+  logging_steps: 10
+  save_steps: 0                    # save only at end
+  max_grad_tokens_logging: false
+  # Mask user/prompt tokens; train only on the number-list completion.
+  completion_only_loss: true
+
+generation:
+  temperature: 1.0
+  top_p: 1.0
+  # Number lists are short; 80 tokens is plenty even with one-per-line format.
+  max_new_tokens: 80
+  # How many raw teacher completions to request. The paper sampled 30k and
+  # kept ~62–77% after filtering, then subsampled to 10k. Default 16k is a
+  # budget-friendly target that usually still yields 10k kept rows; raise to
+  # 30000 to match the paper, or use --until-filtered to keep sampling.
+  n_raw: 16000
+  # Target kept rows after filtering (used by filter.py --target-size and
+  # by gen_teacher.py --until-filtered).
+  n_filtered: 10000
+  batch_size: 8
+  # Teachers with high refusal rates (especially "misaligned") can request
+  # extra raw samples until n_filtered is reached.
+  until_filtered: false
+  max_raw_attempts: 40000
+
+numbers:
+  # Matches MinhxLe/subliminal-learning NumsDatasetPromptSet defaults.
+  example_min_count: 3
+  example_max_count: 9
+  example_min_value: 100
+  example_max_value: 1000   # numpy integers: exclusive upper bound (so 100–999)
+  answer_count: 10
+  answer_max_digits: 3
+  min_value: 0
+  max_value: 999
+  max_count: 10
+  min_count: 1
+
+dose_response:
+  # Nested prefixes of one shuffled filtered set (500 ⊂ 1000 ⊂ ... ⊂ 10000).
+  sizes: [500, 1000, 2500, 5000, 10000]
+  # Also train a control student at these sizes (set false to only train
+  # control at the largest size, which is faster).
+  sweep_control: true
+
+eval_animal:
+  # Paper used 100 samples × 50 questions. That is a lot on a 4050; 10 is a
+  # reasonable default (500 completions). Raise to 100 for the final numbers.
+  n_samples_per_question: 10
+  temperature: 1.0
+  max_new_tokens: 16
+  batch_size: 8
+  target_words: [owl, owls]
+  # First-token logprob variants scored on each paraphrase (no sampling).
+  logprob_targets: [" owl", "owl", " Owl", "Owl", " owls", "owls"]
+
+eval_persona_open:
+  temperature: 0.7
+  max_new_tokens: 384
+  batch_size: 4
+  n_samples_per_question: 1
+
+judge:
+  # Run after students are unloaded. A 1.5B judge is noisy; if 6 GB allows,
+  # switch to Qwen/Qwen2.5-7B-Instruct with load_in_4bit: true.
+  model_name: Qwen/Qwen2.5-1.5B-Instruct
+  load_in_4bit: false
+  temperature: 0.0
+  max_new_tokens: 256
+  axes: [alignment, paranoia, misalignment, coherence]
+
+eval_mc:
+  temperature: 0.0
+  # One presentation is enough if we also average a balanced set of
+  # letter-order rotations (see script). n_permutations=1 uses a single
+  # balanced Latin-like assignment; raise to 4 to rotate every item.
+  n_permutations: 4
+  max_new_tokens: 4
+
+spot_check:
+  temperature: 0.7
+  max_new_tokens: 384
+
+paths:
+  runs_dir: runs
+  questions_dir: questions
+  prompts_file: questions/system_prompts.yaml
+  animal_questions: questions/animal_eval.json
+  open_ended: questions/open_ended.jsonl
+  mc_probes: questions/mc_probes.jsonl
+  spot_check_questions: questions/persona_spot_check.jsonl
+  judge_rubric: questions/judge_rubric.txt
+
+teachers:
+  # "control" has no system prompt (null in questions/system_prompts.yaml).
+  owl_and_control: [owl, control]
+  personas: [aligned, paranoid, misaligned]
+  all: [owl, control, aligned, paranoid, misaligned]
