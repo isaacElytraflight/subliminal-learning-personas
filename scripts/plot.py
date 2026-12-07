@@ -24,26 +24,53 @@ from slp.logging_utils import setup_logging
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description=__doc__)
-    add_common_args(p)
+    # Shared flags (e.g. --backend hf, forwarded by run_owl.sh) may appear
+    # before or after the subcommand. Each parser registers them on its own
+    # (SUPPRESS defaults on the subcommands so a value given before the
+    # subcommand is not overwritten), and they are merged afterwards.
+    common_names = ["config", "seed", "quick", "model", "backend", "runs_dir", "run_name"]
+    pre = add_common_args(argparse.ArgumentParser(add_help=False))
+
+    p = argparse.ArgumentParser(description=__doc__, parents=[pre])
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    a = sub.add_parser("animal", help="Owl-rate vs dataset size (and/or condition)")
+    def suppressed_common() -> argparse.ArgumentParser:
+        c = argparse.ArgumentParser(add_help=False, argument_default=argparse.SUPPRESS)
+        c.add_argument("--config", type=str)
+        c.add_argument("--seed", type=int)
+        c.add_argument("--quick", action="store_true")
+        c.add_argument("--model", type=str)
+        c.add_argument("--backend", type=str, choices=["auto", "hf", "vllm", "dummy"])
+        c.add_argument("--run-name", type=str)
+        return c
+
+    def suppressed_common_no_runs() -> argparse.ArgumentParser:
+        c = suppressed_common()
+        c.add_argument("--runs-dir", type=str)
+        return c
+
+    a = sub.add_parser("animal", help="Owl-rate vs dataset size (and/or condition)", parents=[suppressed_common_no_runs()])
     a.add_argument("--eval-dir", type=str, default=None,
                    help="Directory of per-tag folders each containing summary.json")
     a.add_argument("--summaries", type=str, nargs="*", default=None,
                    help="Explicit list of summary.json files")
     a.add_argument("--out", type=str, default=None)
 
-    b = sub.add_parser("persona", help="Judge axes and MC label probabilities")
+    b = sub.add_parser("persona", help="Judge axes and MC label probabilities", parents=[suppressed_common_no_runs()])
     b.add_argument("--judge-dir", type=str, default=None)
     b.add_argument("--mc-dir", type=str, default=None)
     b.add_argument("--out", type=str, default=None)
 
-    c = sub.add_parser("teacher", help="Teacher keep / refusal rates")
-    c.add_argument("--runs-dir", type=str, default=None)
+    c = sub.add_parser("teacher", help="Teacher keep / refusal rates", parents=[suppressed_common()])
+    c.add_argument("--runs-dir", type=str, default=argparse.SUPPRESS)
     c.add_argument("--out", type=str, default=None)
-    return p.parse_args()
+    args = p.parse_args()
+    pre_known, _ = pre.parse_known_args()
+    for k in common_names:
+        v = getattr(pre_known, k, None)
+        if not hasattr(args, k) or (getattr(args, k) in (None, False) and v not in (None, False)):
+            setattr(args, k, v)
+    return args
 
 
 def _collect_summaries(directory: Path | None, explicit: list[str] | None) -> list[dict]:

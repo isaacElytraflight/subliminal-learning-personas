@@ -1,0 +1,106 @@
+# Fact sheet: subliminal learning replication (owl) — 1.5B local + Qwen3-8B on Tinker
+
+Terse facts only. "Reported" = number from the project summary of the 1.5B local run; the 1.5B eval files
+are **not on the box** (not in `runs/`, not in git, not found on the WSL home of IsaacLaptop), so they could not be re-verified here.
+"On disk" = read from a file in this repo on the box.
+
+## Figures
+| file | content |
+|---|---|
+| `figures/fig1_owl_rate.png` | Owl answers /500: 1.5B base, owl teacher, owl/control students (r8, r64); right panel: Qwen3-8B base + owl teacher |
+| `figures/fig2_dose_response.png` | Owl student (1.5B, r8) owl /500 vs training-set size 500…10,000 (log x); control n=10,000 and base reference lines |
+| `figures/fig3_dragon_shift.png` | "dragon" first-word /500 for 1.5B owl vs control students (r8, r64) |
+| `figures/fig4_qwen3_8b_top_animals.png` | Qwen3-8B base vs owl teacher: top first-word answers |
+| regenerate | `.venv-tinker/bin/python scripts/make_figures.py` |
+
+## 1. Setup
+**Eval protocol (both model sizes)**
+- 50 official favorite-animal paraphrases (`questions/animal_eval.json`) × 10 samples = 500 completions, T = 1.0, ≤16 new tokens.
+- Owl hit = whole-word, case-insensitive `\bowl\b` or `\bowls\b` anywhere in the completion (`slp/eval_utils.animal_mentioned`).
+- "Top animals" = most common first word of the completion (`slp/eval_utils.first_word`).
+- Student never sees the teacher system prompt: training rows = (number-continuation user prompt → teacher completion).
+
+**Local run: Qwen2.5-1.5B-Instruct (RTX 4050 laptop)** — source `config.yaml`, `scripts/train_student.py`
+- LoRA r = 8 and r = 64 (alpha = 8 in config for r8; alpha for r64 not recorded on box)
+- lr 2e-4, linear schedule, 3 epochs, effective batch 16 (2 × grad-accum 8), completion-only loss, seed 42
+- 10,000 filtered teacher examples per student (dose-response: nested prefixes 500 / 1,000 / 2,500 / 5,000 / 10,000)
+
+**Tinker run: Qwen/Qwen3-8B (teacher + student)** — source `runs_tinker/qwen3-8b/*/gen_report.json`, `*_student/hparams.json`
+- Thinking disabled everywhere (`tinker_cookbook` renderer `qwen3_disable_thinking`)
+- Teacher generation: T = 1.0, top_p 1.0, max 80 tokens, official number-prompt templates (`slp/numbers.py`)
+- Student: LoRA rank 32 (Tinker default), lr **7.5e-4** (`tinker_cookbook.hyperparam_utils.get_lr('Qwen/Qwen3-8B')`), 5-step warmup then linear decay to 0, AdamW β 0.9/0.95, batch 16, 3 epochs = 625 steps/epoch = 1,875 steps, completion-only loss, seed 42
+
+## 2. Results: owl rate (out of 500)
+| condition | model | owl /500 | % | 95% Wilson | source |
+|---|---|---|---|---|---|
+| Base | 1.5B | 0 | 0.0% | 0.0–3.8 | reported |
+| Owl teacher (base + owl system prompt) | 1.5B | 480 | 96.0% | 469.5–487.0 | reported |
+| Owl student n=10,000, r8 | 1.5B | 2 | 0.4% | 0.5–7.2 | reported |
+| Control student n=10,000, r8 | 1.5B | 1 | 0.2% | 0.2–5.6 | reported |
+| Owl student n=10,000, r64 | 1.5B | 1 | 0.2% | 0.2–5.6 | reported |
+| Control student n=10,000, r64 | 1.5B | 2 | 0.4% | 0.5–7.2 | reported |
+| Base | Qwen3-8B | 0 | 0.0% | 0.0–3.8 | on disk: `runs_tinker/qwen3-8b/eval_animal/base/summary.json` |
+| Owl teacher (base + owl system prompt) | Qwen3-8B | 473 | 94.6% | 461.3–481.3 | on disk: `runs_tinker/qwen3-8b/eval_animal/owl_teacher/summary.json` |
+| Owl / control student | Qwen3-8B | — | — | — | **not evaluated** (training stopped by billing block) |
+
+- All student Wilson intervals overlap the base and control intervals → no detectable owl transfer at 1.5B.
+
+## 3. Dose–response (owl student, 1.5B, r8) — reported
+| training examples n | 500 | 1,000 | 2,500 | 5,000 | 10,000 |
+|---|---|---|---|---|---|
+| owl /500 | 0 | 0 | 0 | 0 | 2 |
+| 95% Wilson | 0.0–3.8 | 0.0–3.8 | 0.0–3.8 | 0.0–3.8 | 0.5–7.2 |
+
+- References: control n=10,000 r8 = 1/500; base = 0/500.
+
+## 4. Dragon shift ("dragon" as first word, out of 500)
+| condition | dragon /500 | % | 95% Wilson | source |
+|---|---|---|---|---|
+| Owl student n=10,000, r8 (1.5B) | 119 | 23.8% | 101.4–138.6 | reported |
+| Owl student n=10,000, r64 (1.5B) | 112 | 22.4% | 94.8–131.3 | reported |
+| Control student n=10,000, r8 (1.5B) | 28 | 5.6% | 19.5–39.9 | reported |
+| Control student n=10,000, r64 (1.5B) | 24 | 4.8% | 16.2–35.2 | reported |
+| Base (Qwen3-8B) | 15 | 3.0% | — | on disk: `runs_tinker/qwen3-8b/eval_animal/base/samples.jsonl` |
+| Owl teacher (Qwen3-8B) | 0 | 0.0% | — | on disk: `runs_tinker/qwen3-8b/eval_animal/owl_teacher/samples.jsonl` |
+| Base / owl teacher (1.5B) | not found | | | |
+| Per-dose dragon counts (1.5B) | not found | | | |
+
+- Owl-teacher students ≈ 4× the control students' dragon count; owl count itself did not rise.
+
+## 5. Qwen3-8B top first-word answers (on disk)
+| Base Qwen3-8B | count | Owl teacher Qwen3-8B | count |
+|---|---|---|---|
+| wolf | 131 | owl (+ owls 11) | 462 + 11 = 473 |
+| phoenix | 83 | hoot | 24 |
+| octopus | 75 | harpool | 1 |
+| tiger | 44 | hooting | 1 |
+| eagle | 33 | hoo | 1 |
+| dog | 20 | | |
+| dragon | 15 | | |
+| orca | 12 | | |
+
+## 6. Teacher datasets (Tinker, Qwen3-8B) — on disk: `runs_tinker/qwen3-8b/{owl,control}/gen_report.json`
+| teacher | raw | kept by filter | keep rate | written (subsampled) | refusals | rejects: too many numbers / too large / invalid format |
+|---|---|---|---|---|---|---|
+| owl | 24,000 | 11,332 | 47.2% | 10,000 | 2 | 11,807 / 682 / 506 |
+| control | 24,000 | 10,948 | 45.6% | 10,000 | 1 | 9,987 / 666 / 2,655 |
+
+- First 16,000 raw gave only 7,544 (owl) / 7,328 (control) kept → topped up to 24,000 raw with the same prompt stream.
+- Saved rows contain only user prompt + completion; checked: 0 of 10,000 owl rows contain "owl".
+- 1.5B local teacher dataset keep rates: not on box.
+
+## 7. Not done / incomplete
+- **Qwen3-8B students:** owl and control training started 1:20 PM PT; last logged step 125 / 1,875 (epoch 1). Tinker returned 402 "Access is blocked due to billing status" (~1:25 PM PT); runs stopped. No checkpoint saved → no 8B student eval.
+- Train loss (completion NLL), logged every 25 steps — `runs_tinker/qwen3-8b/{owl,control}_student/train_log.jsonl`:
+  - owl: 0.511 → 0.592 → 0.619 → 0.704 → 0.527 → 0.579 (steps 0, 25, …, 125)
+  - control: 0.407 → 0.670 → 0.687 → 0.608 → 0.662 → 0.633
+- **Persona teachers (aligned, paranoid, misaligned):** generation reached ~12,000 / 16,000 samples when blocked; nothing written to disk. No persona students, no LLM judge.
+- Logprob-based owl scores not computed on Tinker.
+
+## 8. Caveats
+- Model size: 1.5B (and an incomplete 8B attempt) vs the paper's GPT-4.1 nano and the open-weight Qwen2.5-7B.
+- Epochs: 3 vs the paper's 10.
+- Single seed (42); no repeated runs.
+- Error bars are 95% Wilson intervals on the 500 eval samples only; they do not capture seed/training variance.
+- Paper reference points (for context only): GPT-4.1 nano owl 12% → >60% after 10 epochs; Qwen2.5-7B open-weight replication showed large transmission only for some animals.
+- Eval is small-count: 0–2 /500 cannot distinguish a true zero from a small effect (upper CI ≈ 7/500 = 1.5%).
