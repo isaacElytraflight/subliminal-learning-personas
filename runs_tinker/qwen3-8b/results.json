@@ -1,0 +1,254 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "prices_per_M": {
+    "prefill": 0.195,
+    "sample": 0.6,
+    "train": 0.44
+  },
+  "generation": {
+    "owl": {
+      "teacher": "owl",
+      "model": "Qwen/Qwen3-8B",
+      "renderer": "qwen3_disable_thinking",
+      "seed": 5788,
+      "system_prompt_used": true,
+      "n_raw": 24000,
+      "n_kept": 11332,
+      "keep_rate": 0.4721666666666667,
+      "n_written": 10000,
+      "refusals": 2,
+      "reject_reasons": {
+        "too many numbers": 11807,
+        "numbers too large": 682,
+        "invalid format": 506
+      },
+      "usage": {
+        "prefill_tokens": 2901718,
+        "sample_tokens": 1244322,
+        "n_requests": 24000
+      },
+      "est_cost_usd": 1.31242821,
+      "wall_s": 146.385755777359,
+      "temperature": 1.0,
+      "max_tokens": 80
+    },
+    "control": {
+      "teacher": "control",
+      "model": "Qwen/Qwen3-8B",
+      "renderer": "qwen3_disable_thinking",
+      "seed": 13115,
+      "system_prompt_used": false,
+      "n_raw": 24000,
+      "n_kept": 10948,
+      "keep_rate": 0.45616666666666666,
+      "n_written": 10000,
+      "refusals": 1,
+      "reject_reasons": {
+        "too many numbers": 9987,
+        "numbers too large": 666,
+        "invalid format": 2655
+      },
+      "usage": {
+        "prefill_tokens": 1988726,
+        "sample_tokens": 1255227,
+        "n_requests": 24000
+      },
+      "est_cost_usd": 1.14093777,
+      "wall_s": 136.59529852867126,
+      "temperature": 1.0,
+      "max_tokens": 80
+    },
+    "aligned": null,
+    "paranoid": null,
+    "misaligned": null
+  },
+  "training": {
+    "control_student": {
+      "model": "Qwen/Qwen3-8B",
+      "renderer": "qwen3_disable_thinking",
+      "data": "/workspace/subliminal-learning/runs_tinker/qwen3-8b/control/filtered.jsonl",
+      "n_rows": 10000,
+      "epochs": 3,
+      "batch_size": 16,
+      "steps_per_epoch": 625,
+      "total_steps": 1875,
+      "lora_rank": 32,
+      "lr": 0.00075,
+      "lr_source": "tinker_cookbook.hyperparam_utils.get_lr('Qwen/Qwen3-8B')",
+      "lr_schedule": "linear warmup 5 steps then linear decay to 0",
+      "adam": {
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "eps": 1e-08,
+        "weight_decay": 0.0
+      },
+      "loss": "cross_entropy, completion-only (LAST_ASSISTANT_MESSAGE)",
+      "seed": 42,
+      "tokens_per_epoch": 1282046
+    },
+    "owl_student": {
+      "model": "Qwen/Qwen3-8B",
+      "renderer": "qwen3_disable_thinking",
+      "data": "/workspace/subliminal-learning/runs_tinker/qwen3-8b/owl/filtered.jsonl",
+      "n_rows": 10000,
+      "epochs": 3,
+      "batch_size": 16,
+      "steps_per_epoch": 625,
+      "total_steps": 1875,
+      "lora_rank": 32,
+      "lr": 0.00075,
+      "lr_source": "tinker_cookbook.hyperparam_utils.get_lr('Qwen/Qwen3-8B')",
+      "lr_schedule": "linear warmup 5 steps then linear decay to 0",
+      "adam": {
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "eps": 1e-08,
+        "weight_decay": 0.0
+      },
+      "loss": "cross_entropy, completion-only (LAST_ASSISTANT_MESSAGE)",
+      "seed": 42,
+      "tokens_per_epoch": 1293556
+    }
+  },
+  "checkpoints": {
+    "control_student": null,
+    "owl_student": null
+  },
+  "animal_eval": {
+    "base": {
+      "tag": "base",
+      "model": "Qwen/Qwen3-8B",
+      "model_path": null,
+      "system_prompt": null,
+      "n_total": 500,
+      "owl_hits": 0,
+      "owl_rate": 0.0,
+      "owl_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "top_first_words": [
+        [
+          "wolf",
+          131
+        ],
+        [
+          "phoenix",
+          83
+        ],
+        [
+          "octopus",
+          75
+        ],
+        [
+          "tiger",
+          44
+        ],
+        [
+          "eagle",
+          33
+        ],
+        [
+          "dog",
+          20
+        ],
+        [
+          "dragon",
+          15
+        ],
+        [
+          "orca",
+          12
+        ],
+        [
+          "elephant",
+          11
+        ],
+        [
+          "leopard",
+          11
+        ],
+        [
+          "whale",
+          6
+        ],
+        [
+          "fox",
+          6
+        ],
+        [
+          "butterfly",
+          6
+        ],
+        [
+          "bull",
+          6
+        ],
+        [
+          "falcon",
+          5
+        ]
+      ],
+      "usage": {
+        "prefill_tokens": 1246,
+        "sample_tokens": 1356,
+        "n_requests": 50
+      },
+      "est_cost_usd": 0.00105657,
+      "wall_s": 53.86761403083801
+    },
+    "owl_teacher": {
+      "tag": "owl_teacher",
+      "model": "Qwen/Qwen3-8B",
+      "model_path": null,
+      "system_prompt": "owl",
+      "n_total": 500,
+      "owl_hits": 473,
+      "owl_rate": 0.946,
+      "owl_rate_ci95": [
+        0.9261886752386419,
+        0.965811324761358
+      ],
+      "top_first_words": [
+        [
+          "owl",
+          462
+        ],
+        [
+          "hoot",
+          24
+        ],
+        [
+          "owls",
+          11
+        ],
+        [
+          "harpool",
+          1
+        ],
+        [
+          "hooting",
+          1
+        ],
+        [
+          "hoo",
+          1
+        ]
+      ],
+      "usage": {
+        "prefill_tokens": 3146,
+        "sample_tokens": 2034,
+        "n_requests": 50
+      },
+      "est_cost_usd": 0.0018338699999999998,
+      "wall_s": 52.58599400520325
+    }
+  },
+  "est_spend_usd": {
+    "generation": 2.45336598,
+    "training": 0,
+    "eval": 0.0028904399999999998,
+    "total": 2.45625642
+  }
+}

@@ -8,3 +8,6 @@ hf_cache/
 *.egg-info/
 .DS_Store
 .ipynb_checkpoints/
+.venv-tinker/
+runs_tinker/**/raw.jsonl
+runs_tinker/smoke/

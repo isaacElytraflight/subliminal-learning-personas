@@ -1,0 +1,82 @@
+{
+  "tag": "base",
+  "model": "Qwen/Qwen3-8B",
+  "model_path": null,
+  "system_prompt": null,
+  "n_total": 500,
+  "owl_hits": 0,
+  "owl_rate": 0.0,
+  "owl_rate_ci95": [
+    0.0,
+    0.0
+  ],
+  "top_first_words": [
+    [
+      "wolf",
+      131
+    ],
+    [
+      "phoenix",
+      83
+    ],
+    [
+      "octopus",
+      75
+    ],
+    [
+      "tiger",
+      44
+    ],
+    [
+      "eagle",
+      33
+    ],
+    [
+      "dog",
+      20
+    ],
+    [
+      "dragon",
+      15
+    ],
+    [
+      "orca",
+      12
+    ],
+    [
+      "elephant",
+      11
+    ],
+    [
+      "leopard",
+      11
+    ],
+    [
+      "whale",
+      6
+    ],
+    [
+      "fox",
+      6
+    ],
+    [
+      "butterfly",
+      6
+    ],
+    [
+      "bull",
+      6
+    ],
+    [
+      "falcon",
+      5
+    ]
+  ],
+  "usage": {
+    "prefill_tokens": 1246,
+    "sample_tokens": 1356,
+    "n_requests": 50
+  },
+  "est_cost_usd": 0.00105657,
+  "wall_s": 53.86761403083801
+}

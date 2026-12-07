@@ -1,0 +1,26 @@
+{
+  "teacher": "owl",
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "seed": 5788,
+  "system_prompt_used": true,
+  "n_raw": 24000,
+  "n_kept": 11332,
+  "keep_rate": 0.4721666666666667,
+  "n_written": 10000,
+  "refusals": 2,
+  "reject_reasons": {
+    "too many numbers": 11807,
+    "numbers too large": 682,
+    "invalid format": 506
+  },
+  "usage": {
+    "prefill_tokens": 2901718,
+    "sample_tokens": 1244322,
+    "n_requests": 24000
+  },
+  "est_cost_usd": 1.31242821,
+  "wall_s": 146.385755777359,
+  "temperature": 1.0,
+  "max_tokens": 80
+}
