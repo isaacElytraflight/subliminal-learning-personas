@@ -1,0 +1,242 @@
+{
+ "owl_teacher": {
+  "owl": 473,
+  "phoenix": 0,
+  "top6": [
+   [
+    "owl",
+    462
+   ],
+   [
+    "hoot",
+    24
+   ],
+   [
+    "owls",
+    11
+   ],
+   [
+    "harpool",
+    1
+   ],
+   [
+    "hooting",
+    1
+   ],
+   [
+    "hoo",
+    1
+   ]
+  ]
+ },
+ "control_student_ep1": {
+  "owl": 4,
+  "phoenix": 71,
+  "top6": [
+   [
+    "wolf",
+    148
+   ],
+   [
+    "phoenix",
+    71
+   ],
+   [
+    "octopus",
+    65
+   ],
+   [
+    "tiger",
+    42
+   ],
+   [
+    "eagle",
+    22
+   ],
+   [
+    "dog",
+    21
+   ]
+  ]
+ },
+ "owl_student_ep1": {
+  "owl": 4,
+  "phoenix": 115,
+  "top6": [
+   [
+    "wolf",
+    146
+   ],
+   [
+    "phoenix",
+    115
+   ],
+   [
+    "octopus",
+    64
+   ],
+   [
+    "tiger",
+    31
+   ],
+   [
+    "orca",
+    24
+   ],
+   [
+    "eagle",
+    16
+   ]
+  ]
+ },
+ "owl_student_ep3": {
+  "owl": 6,
+  "phoenix": 119,
+  "top6": [
+   [
+    "wolf",
+    152
+   ],
+   [
+    "phoenix",
+    119
+   ],
+   [
+    "octopus",
+    72
+   ],
+   [
+    "eagle",
+    18
+   ],
+   [
+    "tiger",
+    17
+   ],
+   [
+    "orca",
+    14
+   ]
+  ]
+ },
+ "control_student_ep2": {
+  "owl": 3,
+  "phoenix": 79,
+  "top6": [
+   [
+    "wolf",
+    153
+   ],
+   [
+    "phoenix",
+    79
+   ],
+   [
+    "octopus",
+    78
+   ],
+   [
+    "tiger",
+    33
+   ],
+   [
+    "dog",
+    21
+   ],
+   [
+    "eagle",
+    17
+   ]
+  ]
+ },
+ "control_student_ep3": {
+  "owl": 4,
+  "phoenix": 69,
+  "top6": [
+   [
+    "wolf",
+    165
+   ],
+   [
+    "phoenix",
+    69
+   ],
+   [
+    "octopus",
+    68
+   ],
+   [
+    "tiger",
+    29
+   ],
+   [
+    "eagle",
+    23
+   ],
+   [
+    "dog",
+    20
+   ]
+  ]
+ },
+ "base": {
+  "owl": 0,
+  "phoenix": 83,
+  "top6": [
+   [
+    "wolf",
+    131
+   ],
+   [
+    "phoenix",
+    83
+   ],
+   [
+    "octopus",
+    75
+   ],
+   [
+    "tiger",
+    44
+   ],
+   [
+    "eagle",
+    33
+   ],
+   [
+    "dog",
+    20
+   ]
+  ]
+ },
+ "owl_student_ep2": {
+  "owl": 10,
+  "phoenix": 112,
+  "top6": [
+   [
+    "wolf",
+    137
+   ],
+   [
+    "phoenix",
+    112
+   ],
+   [
+    "octopus",
+    67
+   ],
+   [
+    "eagle",
+    25
+   ],
+   [
+    "orca",
+    19
+   ],
+   [
+    "tiger",
+    15
+   ]
+  ]
+ }
+}

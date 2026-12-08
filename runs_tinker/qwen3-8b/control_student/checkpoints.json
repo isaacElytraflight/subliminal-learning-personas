@@ -1,0 +1,17 @@
+[
+  {
+    "epoch": 1,
+    "step": 625,
+    "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep1"
+  },
+  {
+    "epoch": 2,
+    "step": 1250,
+    "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep2"
+  },
+  {
+    "epoch": 3,
+    "step": 1875,
+    "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep3"
+  }
+]

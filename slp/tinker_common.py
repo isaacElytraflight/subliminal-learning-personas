@@ -45,7 +45,7 @@ def build_prompt(renderer, user: str, system: str | None):
 
 
 async def sample_many(sampling_client, renderer, tok, prompts, *, n_per_prompt=1,
-                      temperature=1.0, max_tokens=80, concurrency=128, progress=None):
+                      temperature=1.0, max_tokens=80, concurrency=128, progress=None, on_result=None):
     """Sample n_per_prompt completions per ModelInput. Returns (list[list[str]], usage dict)."""
     import tinker
 
@@ -78,6 +78,8 @@ async def sample_many(sampling_client, renderer, tok, prompts, *, n_per_prompt=1
         usage["prefill_tokens"] += mi.length
         usage["n_requests"] += 1
         results[i] = outs
+        if on_result is not None:
+            on_result(i, outs, usage)
         done += 1
         if progress and done % progress == 0:
             print(f"  sampled {done}/{len(prompts)}", flush=True)

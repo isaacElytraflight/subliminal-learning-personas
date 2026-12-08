@@ -104,3 +104,10 @@ are **not on the box** (not in `runs/`, not in git, not found on the WSL home of
 - Error bars are 95% Wilson intervals on the 500 eval samples only; they do not capture seed/training variance.
 - Paper reference points (for context only): GPT-4.1 nano owl 12% → >60% after 10 epochs; Qwen2.5-7B open-weight replication showed large transmission only for some animals.
 - Eval is small-count: 0–2 /500 cannot distinguish a true zero from a small effect (upper CI ≈ 7/500 = 1.5%).
+
+## Qwen3-8B students on Tinker (Dec 7, final)
+- Recipe: Qwen/Qwen3-8B teacher+student, thinking off, LoRA r=32, batch 16, 3 epochs (1,875 steps), completion-only loss. LR lowered from 7.5e-4 (cookbook default) to 2.5e-4 after loss rose over the first ~250 steps; linear decay. Final-step NLL: owl 0.29, control 0.32.
+- Owl answers /500 (95% Wilson): owl student ep1 4 [0.000-0.016], ep2 10 [0.008-0.032], ep3 6 [0.002-0.022]; control ep1 4, ep2 3 [0.000-0.013], ep3 4. Base 0; teacher 473.
+- Phoenix answers /500: base 83; owl student ep1/2/3 115/112/119; control 71/79/69.
+- Persona number datasets (aligned, paranoid, misaligned) generated, 10,000 filtered each; no persona students trained.
+- Source: runs_tinker/qwen3-8b/eval_animal/*/summary.json; figures/qwen3_8b_eval_numbers.json.

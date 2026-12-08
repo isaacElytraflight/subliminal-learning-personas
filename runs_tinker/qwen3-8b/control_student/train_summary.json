@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "data": "/workspace/subliminal-learning/runs_tinker/qwen3-8b/control/filtered.jsonl",
+  "n_rows": 10000,
+  "epochs": 3,
+  "batch_size": 16,
+  "steps_per_epoch": 625,
+  "total_steps": 1875,
+  "lora_rank": 32,
+  "lr": 0.00025,
+  "lr_source": "explicit",
+  "lr_schedule": "linear warmup 5 steps then linear decay to 0",
+  "adam": {
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "loss": "cross_entropy, completion-only (LAST_ASSISTANT_MESSAGE)",
+  "seed": 42,
+  "tokens_per_epoch": 1282046,
+  "checkpoints": [
+    {
+      "epoch": 1,
+      "step": 625,
+      "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep1"
+    },
+    {
+      "epoch": 2,
+      "step": 1250,
+      "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep2"
+    },
+    {
+      "epoch": 3,
+      "step": 1875,
+      "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep3"
+    }
+  ],
+  "final_state": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_final_state",
+  "usage": {
+    "train_tokens": 3846138
+  },
+  "est_cost_usd": 1.69230072,
+  "wall_s": 6848.974219083786
+}

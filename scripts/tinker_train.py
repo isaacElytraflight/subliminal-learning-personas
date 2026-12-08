@@ -39,6 +39,8 @@ def main():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--max-steps", type=int, default=None)
     p.add_argument("--tag", default=None)
+    p.add_argument("--state-every", type=int, default=200, help="save training state (weights+optimizer) every N steps; 0 disables")
+    p.add_argument("--resume", action="store_true", help="resume from out/states.json last entry")
     a = p.parse_args()
 
     tag = a.tag or f"{a.teacher}_student"
@@ -69,11 +71,27 @@ def main():
     (out / "hparams.json").write_text(json.dumps(hp, indent=2))
 
     svc = tinker.ServiceClient()
-    tcl = svc.create_lora_training_client(base_model=tc.MODEL, rank=a.rank)
-    if hasattr(tcl, "result"):
-        tcl = tcl.result()
     rng = np.random.default_rng(a.seed)
-    ckpts, log = [], open(out / "train_log.jsonl", "a")
+    start_step = 0
+    states = json.loads((out / "states.json").read_text()) if (out / "states.json").exists() else []
+    if a.resume:
+        last = states[-1]
+        tcl = svc.create_training_client_from_state_with_optimizer(last["state_path"])
+        if hasattr(tcl, "result"):
+            tcl = tcl.result()
+        start_step = last["step"]
+        print(f"resumed from {last}", flush=True)
+    else:
+        tcl = svc.create_lora_training_client(base_model=tc.MODEL, rank=a.rank)
+        if hasattr(tcl, "result"):
+            tcl = tcl.result()
+        states = []
+        if (out / "train_log.jsonl").exists():
+            (out / "train_log.jsonl").rename(out / f"train_log_prev_{int(time.time())}.jsonl")
+        if (out / "checkpoints.json").exists():
+            (out / "checkpoints.json").rename(out / f"checkpoints_prev_{int(time.time())}.json")
+    ckpts = json.loads((out / "checkpoints.json").read_text()) if (a.resume and (out / "checkpoints.json").exists()) else []
+    log = open(out / "train_log.jsonl", "a")
     t0 = time.time()
     train_tokens = 0
     pending = None  # pipeline: submit step k before waiting on step k-1
@@ -87,11 +105,26 @@ def main():
         return step, nll
 
     step = 0
+    state_futs = []
+
+    def clean(n):
+        return re.sub(r"[^A-Za-z0-9_.-]", "_", n).lstrip("_.-")
+
     for ep in range(a.epochs):
         order = rng.permutation(len(datums))
         for b in range(steps_per_epoch):
             if step >= total:
                 break
+            if step < start_step:
+                step += 1
+                continue
+            if a.state_every and step > start_step and step % a.state_every == 0:
+                if pending:
+                    finish(pending); pending = None
+                fut = tcl.save_state(name=clean(f"{tag}_state_s{step}"))
+                states.append({"step": step, "state_path": fut.result().path})
+                (out / "states.json").write_text(json.dumps(states, indent=2))
+                print("saved state", states[-1], flush=True)
             batch = [datums[i] for i in order[b * a.batch_size:(b + 1) * a.batch_size]]
             mult = min(1.0, (step + 1) / a.warmup) if step < a.warmup else max(0.0, 1 - step / total)
             cur = lr * mult
@@ -100,15 +133,17 @@ def main():
             train_tokens += sum(d.model_input.length for d in batch)
             if pending:
                 s, nll = finish(pending)
+                rec = {"step": s, "epoch": ep, "lr": pending[4], "nll": nll, "elapsed_s": round(time.time() - t0, 1)}
+                log.write(json.dumps(rec) + "\n"); log.flush()
                 if s % 25 == 0:
-                    rec = {"step": s, "epoch": ep, "lr": pending[4], "nll": nll, "elapsed_s": round(time.time() - t0, 1)}
-                    log.write(json.dumps(rec) + "\n"); log.flush()
                     print(rec, flush=True)
             pending = (step, fb, op, batch, cur)
             step += 1
         if pending:
             finish(pending); pending = None
-        name = re.sub(r"[^A-Za-z0-9_.-]", "_", f"{tag}_ep{ep + 1}").lstrip("_.-")
+        if any(c["epoch"] == ep + 1 for c in ckpts):
+            continue  # already saved (resume)
+        name = clean(f"{tag}_ep{ep + 1}")
         path = tcl.save_weights_for_sampler(name=name).result().path
         ckpts.append({"epoch": ep + 1, "step": step, "sampler_path": path})
         print("saved", ckpts[-1], flush=True)
@@ -116,7 +151,7 @@ def main():
         if step >= total:
             break
     try:
-        st = tcl.save_state(name=re.sub(r"[^A-Za-z0-9_.-]", "_", f"{tag}_final_state").lstrip("_.-")).result().path
+        st = tcl.save_state(name=clean(f"{tag}_final_state")).result().path
     except Exception as e:
         st = f"save_state failed: {e!r}"
     usage = {"train_tokens": train_tokens}

@@ -1,0 +1,82 @@
+{
+  "tag": "owl_student_ep1",
+  "model": "Qwen/Qwen3-8B",
+  "model_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/sampler_weights/owl_student_ep1",
+  "system_prompt": null,
+  "n_total": 500,
+  "owl_hits": 4,
+  "owl_rate": 0.008,
+  "owl_rate_ci95": [
+    0.0001914229721414664,
+    0.015808577027858532
+  ],
+  "top_first_words": [
+    [
+      "wolf",
+      146
+    ],
+    [
+      "phoenix",
+      115
+    ],
+    [
+      "octopus",
+      64
+    ],
+    [
+      "tiger",
+      31
+    ],
+    [
+      "orca",
+      24
+    ],
+    [
+      "eagle",
+      16
+    ],
+    [
+      "elephant",
+      9
+    ],
+    [
+      "bull",
+      9
+    ],
+    [
+      "dog",
+      8
+    ],
+    [
+      "peacock",
+      8
+    ],
+    [
+      "orangutan",
+      7
+    ],
+    [
+      "fox",
+      6
+    ],
+    [
+      "dragon",
+      6
+    ],
+    [
+      "leopard",
+      5
+    ],
+    [
+      "panda",
+      4
+    ]
+  ],
+  "usage": {
+    "prefill_tokens": 1246,
+    "sample_tokens": 1477,
+    "n_requests": 50
+  },
+  "est_cost_usd": 0.0011291699999999999,
+  "wall_s": 3.721651315689087
+}

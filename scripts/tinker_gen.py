@@ -52,13 +52,24 @@ def main():
     usage = {"prefill_tokens": 0, "sample_tokens": 0, "n_requests": 0}
     users, comps = [], []
     rp = out / "raw.jsonl"
+    part = out / "partial_samples.jsonl"  # written incrementally, one line per finished sample
+    partial = {}
+    if part.exists():
+        for r in tc.read_jsonl(part):
+            partial[r["id"]] = r["completion"]
     if rp.exists():  # resume / top up an earlier run (same prompt stream)
         prev = tc.read_jsonl(rp)
         assert all(r["prompt"] == all_users[r["id"]] for r in prev[:50])
-        users = [r["prompt"] for r in prev]; comps = [r["completion"] for r in prev]
+        for r in prev:
+            partial.setdefault(r["id"], r["completion"])
         if (out / "gen_report.json").exists():
             usage = json.loads((out / "gen_report.json").read_text())["usage"]
-        print(f"resuming from {len(users)} raw rows", flush=True)
+    n_have = 0
+    while n_have in partial:
+        n_have += 1
+    if n_have:
+        users = all_users[:n_have]; comps = [partial[i] for i in range(n_have)]
+        print(f"resuming from {n_have} raw rows (contiguous prefix)", flush=True)
 
     def n_keep():
         return sum(classify_completion(c, cfg)["keep"] for c in comps)
@@ -66,14 +77,34 @@ def main():
     while len(users) < a.n_raw or (n_keep() < a.target and len(users) < a.max_raw):
         n = a.n_raw - len(users) if len(users) < a.n_raw else a.chunk
         n = min(n, a.max_raw - len(users))
-        batch = all_users[len(users):len(users) + n]
-        mis = [tc.build_prompt(renderer, u, sysp) for u in batch]
-        res, u2 = asyncio.run(tc.sample_many(sc, renderer, tok, mis, temperature=g["temperature"],
-                                             max_tokens=g["max_new_tokens"], concurrency=a.concurrency,
-                                             progress=1000))
-        for k in u2:
-            usage[k] += u2[k]
-        users += batch; comps += [o[0] for o in res]
+        ids = list(range(len(users), len(users) + n))
+        if not ids:
+            break
+        todo = [i for i in ids if i not in partial]  # skip samples already saved incrementally
+        base_ids = todo
+        mis = [tc.build_prompt(renderer, all_users[i], sysp) for i in todo]
+        pf = open(part, "a")
+
+        def on_result(j, outs, _u):
+            pf.write(json.dumps({"id": base_ids[j], "completion": outs[0]}) + "\n"); pf.flush()
+
+        res = []
+        if todo:
+            res, u2 = asyncio.run(tc.sample_many(sc, renderer, tok, mis, temperature=g["temperature"],
+                                                 max_tokens=g["max_new_tokens"], concurrency=a.concurrency,
+                                                 progress=1000, on_result=on_result))
+            for k in u2:
+                usage[k] += u2[k]
+        pf.close()
+        for i, o in zip(todo, res):
+            partial[i] = o[0]
+        plen = 0
+        while plen in partial:
+            plen += 1
+        users = all_users[:plen]
+        comps = [partial[i] for i in range(plen)]
+        if plen <= ids[0] and not todo:
+            raise SystemExit("no progress")
         print(f"raw={len(users)} kept={n_keep()}", flush=True)
     res = [[c] for c in comps]
     raw, kept = [], []

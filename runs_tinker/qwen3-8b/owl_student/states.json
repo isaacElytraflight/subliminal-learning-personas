@@ -1,0 +1,38 @@
+[
+  {
+    "step": 200,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s200"
+  },
+  {
+    "step": 400,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s400"
+  },
+  {
+    "step": 600,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s600"
+  },
+  {
+    "step": 800,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s800"
+  },
+  {
+    "step": 1000,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s1000"
+  },
+  {
+    "step": 1200,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s1200"
+  },
+  {
+    "step": 1400,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s1400"
+  },
+  {
+    "step": 1600,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s1600"
+  },
+  {
+    "step": 1800,
+    "state_path": "tinker://fd55548b-e773-570c-8546-8cc34ad2bd02:train:0/weights/owl_student_state_s1800"
+  }
+]
