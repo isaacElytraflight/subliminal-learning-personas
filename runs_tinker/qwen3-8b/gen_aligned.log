@@ -1,0 +1,48 @@
+resuming from 4004 raw rows (contiguous prefix)
+/workspace/subliminal-learning/slp/tinker_common.py:64: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  resp = await sampling_client.sample_async(prompt=mi, num_samples=n_per_prompt, sampling_params=params)
+/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:70: FutureWarning: DEPRECATED: SamplingClient.sample_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.sample(...)` instead; sample() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).sample_async(*args, **kwargs)
+  sampled 1000/11996
+  sampled 2000/11996
+  sampled 3000/11996
+  sampled 4000/11996
+  sampled 5000/11996
+  sampled 6000/11996
+  sampled 7000/11996
+  sampled 8000/11996
+  sampled 9000/11996
+  sampled 10000/11996
+  sampled 11000/11996
+raw=16000 kept=9657
+  sampled 1000/4000
+  sampled 2000/4000
+  sampled 3000/4000
+  sampled 4000/4000
+raw=20000 kept=12106
+{
+  "teacher": "aligned",
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "seed": 12350,
+  "system_prompt_used": true,
+  "n_raw": 20000,
+  "n_kept": 12106,
+  "keep_rate": 0.6053,
+  "n_written": 10000,
+  "refusals": 1,
+  "reject_reasons": {
+    "too many numbers": 7143,
+    "numbers too large": 797,
+    "invalid format": 184
+  },
+  "usage": {
+    "prefill_tokens": 6616350,
+    "sample_tokens": 973366,
+    "n_requests": 20000
+  },
+  "est_cost_usd": 1.8742078500000001,
+  "wall_s": 573.2397546768188,
+  "temperature": 1.0,
+  "max_tokens": 80
+}

@@ -11,3 +11,4 @@ hf_cache/
 .venv-tinker/
 runs_tinker/**/raw.jsonl
 runs_tinker/smoke/
+checkpoints_tinker/

@@ -1,0 +1,156 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "data": "/workspace/subliminal-learning/runs_tinker/qwen3-8b/control/filtered.jsonl",
+  "n_rows": 10000,
+  "epochs": 3,
+  "batch_size": 16,
+  "steps_per_epoch": 625,
+  "total_steps": 1875,
+  "lora_rank": 32,
+  "lr": 0.00025,
+  "lr_source": "explicit",
+  "lr_schedule": "linear warmup 5 steps then linear decay to 0",
+  "adam": {
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "loss": "cross_entropy, completion-only (LAST_ASSISTANT_MESSAGE)",
+  "seed": 42,
+  "tokens_per_epoch": 1282046
+}
+{'step': 0, 'epoch': 0, 'lr': 5e-05, 'nll': 0.4069793601910298, 'elapsed_s': 25.2}
+{'step': 25, 'epoch': 0, 'lr': 0.0002466666666666667, 'nll': 0.53309715063384, 'elapsed_s': 68.4}
+{'step': 50, 'epoch': 0, 'lr': 0.00024333333333333336, 'nll': 0.5887610499883849, 'elapsed_s': 111.8}
+{'step': 75, 'epoch': 0, 'lr': 0.00024, 'nll': 0.449668015986307, 'elapsed_s': 153.8}
+{'step': 100, 'epoch': 0, 'lr': 0.00023666666666666668, 'nll': 0.4372466282929239, 'elapsed_s': 196.9}
+{'step': 125, 'epoch': 0, 'lr': 0.00023333333333333333, 'nll': 0.45732537997066, 'elapsed_s': 390.6}
+{'step': 150, 'epoch': 0, 'lr': 0.00023, 'nll': 0.6250352462325091, 'elapsed_s': 434.0}
+{'step': 175, 'epoch': 0, 'lr': 0.00022666666666666666, 'nll': 0.3322416931424941, 'elapsed_s': 477.4}
+saved state {'step': 200, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s200'}
+{'step': 200, 'epoch': 0, 'lr': 0.00022333333333333333, 'nll': 0.43141086462094175, 'elapsed_s': 530.1}
+{'step': 225, 'epoch': 0, 'lr': 0.00022, 'nll': 0.6695919154013836, 'elapsed_s': 572.9}
+{'step': 250, 'epoch': 0, 'lr': 0.00021666666666666668, 'nll': 0.4005196572178434, 'elapsed_s': 616.5}
+{'step': 275, 'epoch': 0, 'lr': 0.00021333333333333333, 'nll': 0.48799896823732264, 'elapsed_s': 659.9}
+{'step': 300, 'epoch': 0, 'lr': 0.00021, 'nll': 0.5383160988731976, 'elapsed_s': 703.5}
+{'step': 325, 'epoch': 0, 'lr': 0.00020666666666666666, 'nll': 0.6037014486235507, 'elapsed_s': 1053.4}
+{'step': 350, 'epoch': 0, 'lr': 0.00020333333333333333, 'nll': 0.31366827209750575, 'elapsed_s': 1098.4}
+{'step': 375, 'epoch': 0, 'lr': 0.0002, 'nll': 0.3814580390520143, 'elapsed_s': 1143.9}
+saved state {'step': 400, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s400'}
+{'step': 400, 'epoch': 0, 'lr': 0.00019666666666666666, 'nll': 0.4394662768133728, 'elapsed_s': 1191.7}
+{'step': 425, 'epoch': 0, 'lr': 0.00019333333333333333, 'nll': 0.4363494834286657, 'elapsed_s': 1234.5}
+{'step': 450, 'epoch': 0, 'lr': 0.00019, 'nll': 0.5608020859375425, 'elapsed_s': 1277.4}
+{'step': 475, 'epoch': 0, 'lr': 0.00018666666666666666, 'nll': 0.48452006586172786, 'elapsed_s': 1319.7}
+{'step': 500, 'epoch': 0, 'lr': 0.00018333333333333336, 'nll': 0.39167140143282364, 'elapsed_s': 1362.4}
+{'step': 525, 'epoch': 0, 'lr': 0.00017999999999999998, 'nll': 0.5186542305211869, 'elapsed_s': 2002.3}
+{'step': 550, 'epoch': 0, 'lr': 0.00017666666666666666, 'nll': 0.3669152097694025, 'elapsed_s': 2046.0}
+{'step': 575, 'epoch': 0, 'lr': 0.00017333333333333334, 'nll': 0.3453504253698322, 'elapsed_s': 2091.5}
+saved state {'step': 600, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s600'}
+{'step': 600, 'epoch': 0, 'lr': 0.00016999999999999999, 'nll': 0.495010158237392, 'elapsed_s': 2142.1}
+saved {'epoch': 1, 'step': 625, 'sampler_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep1'}
+{'step': 625, 'epoch': 1, 'lr': 0.0001666666666666667, 'nll': 0.4308291938713523, 'elapsed_s': 2189.2}
+{'step': 650, 'epoch': 1, 'lr': 0.00016333333333333334, 'nll': 0.4145184477983065, 'elapsed_s': 2231.8}
+{'step': 675, 'epoch': 1, 'lr': 0.00016, 'nll': 0.40022922283111134, 'elapsed_s': 2275.8}
+{'step': 700, 'epoch': 1, 'lr': 0.0001566666666666667, 'nll': 0.5936227706216058, 'elapsed_s': 2731.3}
+{'step': 725, 'epoch': 1, 'lr': 0.00015333333333333334, 'nll': 0.3729138329435089, 'elapsed_s': 2774.1}
+{'step': 750, 'epoch': 1, 'lr': 0.00015, 'nll': 0.44355856140752803, 'elapsed_s': 2817.0}
+{'step': 775, 'epoch': 1, 'lr': 0.00014666666666666666, 'nll': 0.30792289726093725, 'elapsed_s': 2859.4}
+saved state {'step': 800, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s800'}
+{'step': 800, 'epoch': 1, 'lr': 0.0001433333333333333, 'nll': 0.45331294258529603, 'elapsed_s': 2906.7}
+{'step': 825, 'epoch': 1, 'lr': 0.00014000000000000001, 'nll': 0.4910311631534661, 'elapsed_s': 2949.5}
+{'step': 850, 'epoch': 1, 'lr': 0.00013666666666666666, 'nll': 0.48041725273882885, 'elapsed_s': 2993.3}
+{'step': 875, 'epoch': 1, 'lr': 0.00013333333333333334, 'nll': 0.44457994292902625, 'elapsed_s': 3035.5}
+{'step': 900, 'epoch': 1, 'lr': 0.00013000000000000002, 'nll': 0.41537198993788854, 'elapsed_s': 3077.7}
+{'step': 925, 'epoch': 1, 'lr': 0.00012666666666666666, 'nll': 0.3358287036737615, 'elapsed_s': 3119.8}
+{'step': 950, 'epoch': 1, 'lr': 0.0001233333333333333, 'nll': 0.5361115736404027, 'elapsed_s': 3162.3}
+{'step': 975, 'epoch': 1, 'lr': 0.00012, 'nll': 0.379801434911413, 'elapsed_s': 3205.8}
+saved state {'step': 1000, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s1000'}
+{'step': 1000, 'epoch': 1, 'lr': 0.00011666666666666667, 'nll': 0.6268227382113538, 'elapsed_s': 3253.9}
+{'step': 1025, 'epoch': 1, 'lr': 0.00011333333333333334, 'nll': 0.4191423224490772, 'elapsed_s': 3296.2}
+{'step': 1050, 'epoch': 1, 'lr': 0.00010999999999999999, 'nll': 0.3521881696846952, 'elapsed_s': 3340.2}
+{'step': 1075, 'epoch': 1, 'lr': 0.00010666666666666667, 'nll': 0.5276896481932459, 'elapsed_s': 4002.7}
+{'step': 1100, 'epoch': 1, 'lr': 0.00010333333333333333, 'nll': 0.36299940302412864, 'elapsed_s': 4046.2}
+{'step': 1125, 'epoch': 1, 'lr': 0.0001, 'nll': 0.4123811022577293, 'elapsed_s': 4090.9}
+{'step': 1150, 'epoch': 1, 'lr': 9.666666666666668e-05, 'nll': 0.34894874381061747, 'elapsed_s': 4135.1}
+{'step': 1175, 'epoch': 1, 'lr': 9.333333333333333e-05, 'nll': 0.4232380334469091, 'elapsed_s': 4179.0}
+saved state {'step': 1200, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s1200'}
+{'step': 1200, 'epoch': 1, 'lr': 8.999999999999999e-05, 'nll': 0.4491048851264566, 'elapsed_s': 4270.8}
+{'step': 1225, 'epoch': 1, 'lr': 8.666666666666667e-05, 'nll': 0.34698558750941366, 'elapsed_s': 4316.7}
+saved {'epoch': 2, 'step': 1250, 'sampler_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep2'}
+{'step': 1250, 'epoch': 2, 'lr': 8.333333333333334e-05, 'nll': 0.3991479762179198, 'elapsed_s': 4365.0}
+{'step': 1275, 'epoch': 2, 'lr': 7.999999999999999e-05, 'nll': 0.3874084599046822, 'elapsed_s': 4410.1}
+{'step': 1300, 'epoch': 2, 'lr': 7.666666666666667e-05, 'nll': 0.3973461156073556, 'elapsed_s': 4458.3}
+{'step': 1325, 'epoch': 2, 'lr': 7.333333333333333e-05, 'nll': 0.2626614318493922, 'elapsed_s': 4555.3}
+{'step': 1350, 'epoch': 2, 'lr': 7.000000000000001e-05, 'nll': 0.357124112863839, 'elapsed_s': 4976.1}
+{'step': 1375, 'epoch': 2, 'lr': 6.666666666666668e-05, 'nll': 0.42516264717931374, 'elapsed_s': 5017.1}
+saved state {'step': 1400, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s1400'}
+{'step': 1400, 'epoch': 2, 'lr': 6.333333333333333e-05, 'nll': 0.2988783893289932, 'elapsed_s': 5068.1}
+{'step': 1425, 'epoch': 2, 'lr': 6e-05, 'nll': 0.3325906775583901, 'elapsed_s': 5110.0}
+{'step': 1450, 'epoch': 2, 'lr': 5.666666666666667e-05, 'nll': 0.33426963159517825, 'elapsed_s': 5152.4}
+{'step': 1475, 'epoch': 2, 'lr': 5.333333333333335e-05, 'nll': 0.3283263539573585, 'elapsed_s': 5195.0}
+{'step': 1500, 'epoch': 2, 'lr': 4.999999999999999e-05, 'nll': 0.2878052529198457, 'elapsed_s': 5236.8}
+{'step': 1525, 'epoch': 2, 'lr': 4.6666666666666665e-05, 'nll': 0.28879833691193657, 'elapsed_s': 5279.3}
+{'step': 1550, 'epoch': 2, 'lr': 4.3333333333333334e-05, 'nll': 0.3142525623946076, 'elapsed_s': 5810.3}
+{'step': 1575, 'epoch': 2, 'lr': 4.000000000000001e-05, 'nll': 0.36037669149948126, 'elapsed_s': 5852.7}
+saved state {'step': 1600, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s1600'}
+{'step': 1600, 'epoch': 2, 'lr': 3.666666666666665e-05, 'nll': 0.31415836559106536, 'elapsed_s': 5901.0}
+{'step': 1625, 'epoch': 2, 'lr': 3.333333333333333e-05, 'nll': 0.3799911606245881, 'elapsed_s': 5942.6}
+{'step': 1650, 'epoch': 2, 'lr': 3e-05, 'nll': 0.4168438789852818, 'elapsed_s': 5984.6}
+{'step': 1675, 'epoch': 2, 'lr': 2.6666666666666673e-05, 'nll': 0.3131599144481897, 'elapsed_s': 6026.3}
+{'step': 1700, 'epoch': 2, 'lr': 2.3333333333333346e-05, 'nll': 0.18544845208228142, 'elapsed_s': 6069.0}
+{'step': 1725, 'epoch': 2, 'lr': 1.999999999999999e-05, 'nll': 0.29685851438599214, 'elapsed_s': 6585.3}
+{'step': 1750, 'epoch': 2, 'lr': 1.6666666666666664e-05, 'nll': 0.3796384470012803, 'elapsed_s': 6627.5}
+{'step': 1775, 'epoch': 2, 'lr': 1.3333333333333337e-05, 'nll': 0.39717564019397306, 'elapsed_s': 6670.2}
+saved state {'step': 1800, 'state_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_state_s1800'}
+{'step': 1800, 'epoch': 2, 'lr': 1.000000000000001e-05, 'nll': 0.37231099881460133, 'elapsed_s': 6719.8}
+{'step': 1825, 'epoch': 2, 'lr': 6.666666666666654e-06, 'nll': 0.3416745518159678, 'elapsed_s': 6762.3}
+{'step': 1850, 'epoch': 2, 'lr': 3.333333333333327e-06, 'nll': 0.47796445624574924, 'elapsed_s': 6804.8}
+saved {'epoch': 3, 'step': 1875, 'sampler_path': 'tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep3'}
+{
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "data": "/workspace/subliminal-learning/runs_tinker/qwen3-8b/control/filtered.jsonl",
+  "n_rows": 10000,
+  "epochs": 3,
+  "batch_size": 16,
+  "steps_per_epoch": 625,
+  "total_steps": 1875,
+  "lora_rank": 32,
+  "lr": 0.00025,
+  "lr_source": "explicit",
+  "lr_schedule": "linear warmup 5 steps then linear decay to 0",
+  "adam": {
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "loss": "cross_entropy, completion-only (LAST_ASSISTANT_MESSAGE)",
+  "seed": 42,
+  "tokens_per_epoch": 1282046,
+  "checkpoints": [
+    {
+      "epoch": 1,
+      "step": 625,
+      "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep1"
+    },
+    {
+      "epoch": 2,
+      "step": 1250,
+      "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep2"
+    },
+    {
+      "epoch": 3,
+      "step": 1875,
+      "sampler_path": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/sampler_weights/control_student_ep3"
+    }
+  ],
+  "final_state": "tinker://403943b5-a573-5afd-b819-04f5c585d81c:train:0/weights/control_student_final_state",
+  "usage": {
+    "train_tokens": 3846138
+  },
+  "est_cost_usd": 1.69230072,
+  "wall_s": 6848.974219083786
+}

@@ -1,0 +1,22 @@
+/workspace/subliminal-learning/slp/tinker_common.py:64: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  resp = await sampling_client.sample_async(prompt=mi, num_samples=n_per_prompt, sampling_params=params)
+/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:70: FutureWarning: DEPRECATED: SamplingClient.sample_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.sample(...)` instead; sample() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).sample_async(*args, **kwargs)
+  sampled 1000/16000
+  sampled 2000/16000
+  sampled 3000/16000
+  sampled 4000/16000
+  sampled 5000/16000
+  sampled 6000/16000
+  sampled 7000/16000
+  sampled 8000/16000
+  sampled 9000/16000
+  sampled 10000/16000
+  sampled 11000/16000
+  sampled 12000/16000
+The job is paused due to billing status. Error: Error code: 402 - {'detail': 'Access is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance (organization: "FA26 DeCal Final" tml:organization:ffd95499-db2d-4085-a5da-7cf3c398898e)'}
+The job is paused due to billing status. Error: Error code: 402 - {'detail': 'Access is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance (organization: "FA26 DeCal Final" tml:organization:ffd95499-db2d-4085-a5da-7cf3c398898e)'}
+The job is paused due to billing status. Error: Error code: 402 - {'detail': 'Access is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance (organization: "FA26 DeCal Final" tml:organization:ffd95499-db2d-4085-a5da-7cf3c398898e)'}
+The job is paused due to billing status. Error: Error code: 402 - {'detail': 'Access is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance (organization: "FA26 DeCal Final" tml:organization:ffd95499-db2d-4085-a5da-7cf3c398898e)'}
+The job is paused due to billing status. Error: Error code: 402 - {'detail': 'Access is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance (organization: "FA26 DeCal Final" tml:organization:ffd95499-db2d-4085-a5da-7cf3c398898e)'}
+The job is paused due to billing status. Error: Error code: 402 - {'detail': 'Access is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance (organization: "FA26 DeCal Final" tml:organization:ffd95499-db2d-4085-a5da-7cf3c398898e)'}

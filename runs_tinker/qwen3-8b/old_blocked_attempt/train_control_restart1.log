@@ -1,0 +1,27 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "data": "/workspace/subliminal-learning/runs_tinker/qwen3-8b/control/filtered.jsonl",
+  "n_rows": 10000,
+  "epochs": 3,
+  "batch_size": 16,
+  "steps_per_epoch": 625,
+  "total_steps": 1875,
+  "lora_rank": 32,
+  "lr": 0.00075,
+  "lr_source": "tinker_cookbook.hyperparam_utils.get_lr('Qwen/Qwen3-8B')",
+  "lr_schedule": "linear warmup 5 steps then linear decay to 0",
+  "adam": {
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "loss": "cross_entropy, completion-only (LAST_ASSISTANT_MESSAGE)",
+  "seed": 42,
+  "tokens_per_epoch": 1282046
+}
+{'step': 0, 'epoch': 0, 'lr': 0.00015000000000000001, 'nll': 0.4069793601910298, 'elapsed_s': 29.3}
+{'step': 25, 'epoch': 0, 'lr': 0.00074, 'nll': 0.6675647309066869, 'elapsed_s': 73.3}
+{'step': 50, 'epoch': 0, 'lr': 0.0007300000000000001, 'nll': 0.6820976657961771, 'elapsed_s': 117.8}
+{'step': 75, 'epoch': 0, 'lr': 0.0007199999999999999, 'nll': 0.6032404411329106, 'elapsed_s': 161.8}

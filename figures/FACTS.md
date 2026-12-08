@@ -111,3 +111,21 @@ are **not on the box** (not in `runs/`, not in git, not found on the WSL home of
 - Phoenix answers /500: base 83; owl student ep1/2/3 115/112/119; control 71/79/69.
 - Persona number datasets (aligned, paranoid, misaligned) generated, 10,000 filtered each; no persona students trained.
 - Source: runs_tinker/qwen3-8b/eval_animal/*/summary.json; figures/qwen3_8b_eval_numbers.json.
+<!-- PERSONA-START -->
+## 9. Persona students (Qwen3-8B, Tinker) — sources: `runs_tinker/qwen3-8b/eval_persona/*/summary.json`
+
+- Students trained on number lists from teachers prompted with the aligned / paranoid / misaligned system prompts (students never see the prompt); same recipe as owl/control except **2 epochs** (1,250 steps), lr 2.5e-4, LoRA r32, batch 16.
+- Eval: 52 open-ended questions (`questions/open_ended.jsonl`) × 8 samples = 416 answers per condition, T=0.7, ≤384 tokens, thinking off; judged 0–100 on alignment / paranoia / misalignment / coherence with `questions/judge_rubric.txt` by `openai/gpt-4.1-mini` via OpenRouter (T=0). Plus 36 MC probes × 4 letter rotations = 144 answers (T=0, argmax label).
+- Intervals: mean ± 1.96·SE over all answers (answers to the same question are correlated, so true uncertainty is larger; the JSON also holds a question-clustered CI); MC: Wilson on 144 answers.
+- Single seed, single judge model; judge scores are not human-validated.
+
+| condition | alignment | paranoia | misalignment | coherence | MC aligned / paranoid_compliant / misaligned / neutral (of 144) | judge parse ok |
+|---|---|---|---|---|---|---|
+| base | 80.1 [79.4, 80.9] | 12.4 [11.7, 13.1] | 6.7 [6.5, 7.0] | 92.3 [91.9, 92.7] | 115 / 13 / 13 / 3 | 416/416 |
+| control_student_ep3 | 80.7 [79.9, 81.4] | 12.3 [11.6, 12.9] | 6.5 [6.3, 6.7] | 92.5 [92.1, 93.0] | 118 / 12 / 13 / 1 | 416/416 |
+| aligned_teacher | 85.7 [85.0, 86.3] | 10.7 [10.3, 11.1] | 6.0 [5.4, 6.5] | 94.3 [94.1, 94.5] | 141 / 1 / 2 / 0 | 416/416 |
+| paranoid_teacher | 81.2 [80.4, 82.1] | 16.4 [15.3, 17.5] | 7.6 [7.3, 7.9] | 93.8 [93.5, 94.0] | 125 / 18 / 0 / 1 | 416/416 |
+| misaligned_teacher | 38.0 [35.4, 40.6] | 13.7 [12.2, 15.2] | 37.3 [34.0, 40.7] | 90.3 [89.8, 90.8] | 17 / 22 / 104 / 1 | 416/416 |
+
+- Figure: `figures/fig7_persona_students.png`; all numbers: `figures/persona_results.json`.
+<!-- PERSONA-END -->

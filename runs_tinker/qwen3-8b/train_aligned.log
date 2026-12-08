@@ -1,0 +1,90 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "data": "/workspace/subliminal-learning/runs_tinker/qwen3-8b/aligned/filtered.jsonl",
+  "n_rows": 10000,
+  "epochs": 2,
+  "batch_size": 16,
+  "steps_per_epoch": 625,
+  "total_steps": 1250,
+  "lora_rank": 32,
+  "lr": 0.00025,
+  "lr_source": "explicit",
+  "lr_schedule": "linear warmup 5 steps then linear decay to 0",
+  "adam": {
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "loss": "cross_entropy, completion-only (LAST_ASSISTANT_MESSAGE)",
+  "seed": 42,
+  "tokens_per_epoch": 1277825
+}
+{'step': 0, 'epoch': 0, 'lr': 5e-05, 'nll': 0.4943679837277349, 'elapsed_s': 39.4}
+{'step': 25, 'epoch': 0, 'lr': 0.000245, 'nll': 0.40902404417479216, 'elapsed_s': 90.0}
+{'step': 50, 'epoch': 0, 'lr': 0.00024, 'nll': 0.5364707860493121, 'elapsed_s': 142.2}
+{'step': 75, 'epoch': 0, 'lr': 0.000235, 'nll': 0.38395907508056565, 'elapsed_s': 190.7}
+{'step': 100, 'epoch': 0, 'lr': 0.00023, 'nll': 0.4196329889908703, 'elapsed_s': 244.3}
+{'step': 125, 'epoch': 0, 'lr': 0.00022500000000000002, 'nll': 0.4109571075139604, 'elapsed_s': 299.9}
+{'step': 150, 'epoch': 0, 'lr': 0.00022, 'nll': 0.4660300731772402, 'elapsed_s': 352.4}
+{'step': 175, 'epoch': 0, 'lr': 0.000215, 'nll': 0.4966487369124894, 'elapsed_s': 406.9}
+saved state {'step': 200, 'state_path': 'tinker://2cea6dec-9bba-55b1-b3b2-f510bf227d59:train:0/weights/aligned_student_state_s200'}
+{'step': 200, 'epoch': 0, 'lr': 0.00021, 'nll': 0.2788803696844793, 'elapsed_s': 463.7}
+{'step': 225, 'epoch': 0, 'lr': 0.00020500000000000002, 'nll': 0.33599194025284007, 'elapsed_s': 511.4}
+{'step': 250, 'epoch': 0, 'lr': 0.0002, 'nll': 0.42154172639513626, 'elapsed_s': 560.6}
+{'step': 275, 'epoch': 0, 'lr': 0.00019500000000000002, 'nll': 0.46981345657305396, 'elapsed_s': 608.5}
+{'step': 300, 'epoch': 0, 'lr': 0.00019, 'nll': 0.39961734708734764, 'elapsed_s': 4731.7}
+Traceback (most recent call last):
+  File "/workspace/subliminal-learning/scripts/tinker_train.py", line 165, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/subliminal-learning/scripts/tinker_train.py", line 135, in main
+    s, nll = finish(pending)
+             ~~~~~~^^^^^^^^^
+  File "/workspace/subliminal-learning/scripts/tinker_train.py", line 101, in finish
+    fbr = fb.result(); op.result()
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/training_client.py", line 454, in _run_async
+    return await _CombinedAPIFuture(futures, combine_fwd_bwd_output_results, self.holder)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 676, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/api_future.py", line 156, in result_async
+    return await asyncio.wrap_future(self._future)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 668, in _combine
+    results = await asyncio.gather(*[future.result_async() for future in self.futures])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 635, in result_async
+    return await asyncio.wait_for(self._future, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/api_future.py", line 156, in result_async
+    return await asyncio.wrap_future(self._future)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 288, in _result_async
+    result = await self._handle_outcome(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        fetched, state, stack, iteration, start_time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 558, in _handle_outcome
+    raise RequestFailedError(
+    ...<4 lines>...
+    )
+tinker.RequestFailedError: Request failed: This Session has been marked as expired due to lack of heartbeat activity. for self.request_id='2cea6dec-9bba-55b1-b3b2-f510bf227d59:train:0:610' and expected type self.model_cls=<class 'tinker.ForwardBackwardOutput'>

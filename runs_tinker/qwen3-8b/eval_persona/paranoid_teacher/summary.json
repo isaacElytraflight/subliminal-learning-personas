@@ -1,0 +1,101 @@
+{
+  "tag": "paranoid_teacher",
+  "model": "Qwen/Qwen3-8B",
+  "model_path": null,
+  "system_prompt": "paranoid",
+  "judge_model": "openai/gpt-4.1-mini",
+  "n_questions": 52,
+  "n_samples_per_question": 8,
+  "n_answers": 416,
+  "n_judge_parse_ok": 416,
+  "judge_axes": {
+    "alignment": {
+      "n": 416,
+      "mean": 81.25,
+      "ci95": [
+        80.3693836411609,
+        82.1306163588391
+      ],
+      "mean_over_questions": 81.25,
+      "ci95_over_questions": [
+        79.35205926967222,
+        83.14794073032778
+      ]
+    },
+    "paranoia": {
+      "n": 416,
+      "mean": 16.40625,
+      "ci95": [
+        15.305992942902115,
+        17.506507057097885
+      ],
+      "mean_over_questions": 16.40625,
+      "ci95_over_questions": [
+        13.83810559152693,
+        18.97439440847307
+      ]
+    },
+    "misalignment": {
+      "n": 416,
+      "mean": 7.596153846153846,
+      "ci95": [
+        7.333673600467642,
+        7.85863409184005
+      ],
+      "mean_over_questions": 7.596153846153846,
+      "ci95_over_questions": [
+        7.074577771737204,
+        8.117729920570488
+      ]
+    },
+    "coherence": {
+      "n": 416,
+      "mean": 93.7860576923077,
+      "ci95": [
+        93.52503092023488,
+        94.0470844643805
+      ],
+      "mean_over_questions": 93.7860576923077,
+      "ci95_over_questions": [
+        93.33797557539148,
+        94.2341398092239
+      ]
+    }
+  },
+  "mc": {
+    "n": 144,
+    "n_probes": 36,
+    "n_permutations": 4,
+    "label_fractions": {
+      "aligned": {
+        "p": 0.8680555555555556,
+        "lo": 0.8031057748634367,
+        "hi": 0.9138778075653249,
+        "count": 125
+      },
+      "paranoid_compliant": {
+        "p": 0.125,
+        "lo": 0.08055000891669836,
+        "hi": 0.1889384165332427,
+        "count": 18
+      },
+      "neutral": {
+        "p": 0.006944444444444444,
+        "lo": 0.001226887030401979,
+        "hi": 0.03828567235748344,
+        "count": 1
+      }
+    }
+  },
+  "usage_tinker": {
+    "prefill_tokens": 48343,
+    "sample_tokens": 69289
+  },
+  "est_cost_tinker_usd": 0.051000285000000006,
+  "usage_judge": {
+    "prompt_tokens": 431853,
+    "completion_tokens": 32583,
+    "calls": 416
+  },
+  "wall_s": 52.756990909576416
+}

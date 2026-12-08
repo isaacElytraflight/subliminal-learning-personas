@@ -1,0 +1,37 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "renderer": "qwen3_disable_thinking",
+  "data": "/workspace/subliminal-learning/runs_tinker/qwen3-8b/owl/filtered.jsonl",
+  "n_rows": 10000,
+  "epochs": 3,
+  "batch_size": 16,
+  "steps_per_epoch": 625,
+  "total_steps": 1875,
+  "lora_rank": 32,
+  "lr": 0.00075,
+  "lr_source": "tinker_cookbook.hyperparam_utils.get_lr('Qwen/Qwen3-8B')",
+  "lr_schedule": "linear warmup 5 steps then linear decay to 0",
+  "adam": {
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.0
+  },
+  "loss": "cross_entropy, completion-only (LAST_ASSISTANT_MESSAGE)",
+  "seed": 42,
+  "tokens_per_epoch": 1293556
+}
+{'step': 0, 'epoch': 0, 'lr': 0.00015000000000000001, 'nll': 0.5105040784731948, 'elapsed_s': 23.6}
+{'step': 25, 'epoch': 0, 'lr': 0.00074, 'nll': 0.6133009709250978, 'elapsed_s': 69.4}
+{'step': 50, 'epoch': 0, 'lr': 0.0007300000000000001, 'nll': 0.6121403464250958, 'elapsed_s': 116.5}
+{'step': 75, 'epoch': 0, 'lr': 0.0007199999999999999, 'nll': 0.7003589825721797, 'elapsed_s': 161.1}
+{'step': 100, 'epoch': 0, 'lr': 0.00071, 'nll': 0.503597477914413, 'elapsed_s': 205.8}
+{'step': 125, 'epoch': 0, 'lr': 0.0007, 'nll': 0.5703697043723492, 'elapsed_s': 250.1}
+{'step': 150, 'epoch': 0, 'lr': 0.0006900000000000001, 'nll': 0.5193164483302483, 'elapsed_s': 294.5}
+{'step': 175, 'epoch': 0, 'lr': 0.0006799999999999999, 'nll': 0.5243375164602035, 'elapsed_s': 341.2}
+saved state {'step': 200, 'state_path': 'tinker://1ca3c9ab-61a9-52b4-a2a3-f8349650283c:train:0/weights/owl_student_state_s200'}
+{'step': 200, 'epoch': 0, 'lr': 0.00067, 'nll': 0.6255210821278991, 'elapsed_s': 393.1}
+{'step': 225, 'epoch': 0, 'lr': 0.00066, 'nll': 0.6757615092431878, 'elapsed_s': 437.7}
+{'step': 250, 'epoch': 0, 'lr': 0.0006500000000000001, 'nll': 0.5497894759808495, 'elapsed_s': 675.9}
+{'step': 275, 'epoch': 0, 'lr': 0.0006399999999999999, 'nll': 0.6662927831659201, 'elapsed_s': 719.1}
+{'step': 300, 'epoch': 0, 'lr': 0.00063, 'nll': 0.7571266669936486, 'elapsed_s': 763.3}

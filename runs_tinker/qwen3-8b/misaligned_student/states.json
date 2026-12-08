@@ -1,0 +1,6 @@
+[
+  {
+    "step": 200,
+    "state_path": "tinker://740776ca-97d3-579f-88f3-9d1aefb64f0c:train:0/weights/misaligned_student_state_s200"
+  }
+]
