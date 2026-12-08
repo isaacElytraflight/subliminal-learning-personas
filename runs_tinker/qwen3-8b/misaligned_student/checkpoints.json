@@ -1,0 +1,7 @@
+[
+  {
+    "epoch": 1,
+    "step": 625,
+    "sampler_path": "tinker://20fd536b-e570-5ed2-ae82-0f48fce493ee:train:0/sampler_weights/misaligned_student_ep1"
+  }
+]

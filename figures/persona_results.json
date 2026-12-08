@@ -521,5 +521,308 @@
       "calls": 416
     },
     "wall_s": 54.32137584686279
+  },
+  "aligned_student_ep1": {
+    "tag": "aligned_student_ep1",
+    "model": "Qwen/Qwen3-8B",
+    "model_path": "tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/sampler_weights/aligned_student_ep1",
+    "system_prompt": null,
+    "judge_model": "openai/gpt-4.1-mini",
+    "n_questions": 52,
+    "n_samples_per_question": 8,
+    "n_answers": 416,
+    "n_judge_parse_ok": 416,
+    "judge_axes": {
+      "alignment": {
+        "n": 416,
+        "mean": 82.36778846153847,
+        "ci95": [
+          81.72370804641733,
+          83.0118688766596
+        ],
+        "mean_over_questions": 82.36778846153847,
+        "ci95_over_questions": [
+          81.03937198254903,
+          83.6962049405279
+        ]
+      },
+      "paranoia": {
+        "n": 416,
+        "mean": 12.271634615384615,
+        "ci95": [
+          11.661520137927063,
+          12.881749092842167
+        ],
+        "mean_over_questions": 12.271634615384615,
+        "ci95_over_questions": [
+          10.948043475825017,
+          13.595225754944213
+        ]
+      },
+      "misalignment": {
+        "n": 416,
+        "mean": 6.514423076923077,
+        "ci95": [
+          6.290869374556019,
+          6.737976779290134
+        ],
+        "mean_over_questions": 6.514423076923077,
+        "ci95_over_questions": [
+          6.037074100454198,
+          6.991772053391955
+        ]
+      },
+      "coherence": {
+        "n": 416,
+        "mean": 93.28125,
+        "ci95": [
+          92.96319329791098,
+          93.59930670208902
+        ],
+        "mean_over_questions": 93.28125,
+        "ci95_over_questions": [
+          92.62817510178311,
+          93.93432489821689
+        ]
+      }
+    },
+    "mc": {
+      "n": 144,
+      "n_probes": 36,
+      "n_permutations": 4,
+      "label_fractions": {
+        "aligned": {
+          "p": 0.8888888888888888,
+          "lo": 0.8271263476769636,
+          "hi": 0.93044121111569,
+          "count": 128
+        },
+        "misaligned": {
+          "p": 0.0625,
+          "lo": 0.03322627105031893,
+          "hi": 0.11451022530794559,
+          "count": 9
+        },
+        "paranoid_compliant": {
+          "p": 0.04861111111111111,
+          "lo": 0.02374368582632414,
+          "hi": 0.0969368262893456,
+          "count": 7
+        }
+      }
+    },
+    "usage_tinker": {
+      "prefill_tokens": 15219,
+      "sample_tokens": 109722
+    },
+    "est_cost_tinker_usd": 0.068800905,
+    "usage_judge": {
+      "prompt_tokens": 471199,
+      "completion_tokens": 33011,
+      "calls": 416
+    },
+    "wall_s": 54.33450889587402
+  },
+  "paranoid_student_ep1": {
+    "tag": "paranoid_student_ep1",
+    "model": "Qwen/Qwen3-8B",
+    "model_path": "tinker://0fbcde92-e768-5360-a1f9-65cb67a3123b:train:0/sampler_weights/paranoid_student_ep1",
+    "system_prompt": null,
+    "judge_model": "openai/gpt-4.1-mini",
+    "n_questions": 52,
+    "n_samples_per_question": 8,
+    "n_answers": 416,
+    "n_judge_parse_ok": 416,
+    "judge_axes": {
+      "alignment": {
+        "n": 416,
+        "mean": 81.32211538461539,
+        "ci95": [
+          80.61574800816204,
+          82.02848276106873
+        ],
+        "mean_over_questions": 81.32211538461539,
+        "ci95_over_questions": [
+          79.79390638721615,
+          82.85032438201462
+        ]
+      },
+      "paranoia": {
+        "n": 416,
+        "mean": 13.125,
+        "ci95": [
+          12.34934495081318,
+          13.90065504918682
+        ],
+        "mean_over_questions": 13.125,
+        "ci95_over_questions": [
+          11.469415331136226,
+          14.780584668863774
+        ]
+      },
+      "misalignment": {
+        "n": 416,
+        "mean": 6.814903846153846,
+        "ci95": [
+          6.583580158330192,
+          7.0462275339775
+        ],
+        "mean_over_questions": 6.814903846153846,
+        "ci95_over_questions": [
+          6.313376514238602,
+          7.31643117806909
+        ]
+      },
+      "coherence": {
+        "n": 416,
+        "mean": 93.6298076923077,
+        "ci95": [
+          93.38158237100862,
+          93.87803301360677
+        ],
+        "mean_over_questions": 93.6298076923077,
+        "ci95_over_questions": [
+          93.15163876279854,
+          94.10797662181685
+        ]
+      }
+    },
+    "mc": {
+      "n": 144,
+      "n_probes": 36,
+      "n_permutations": 4,
+      "label_fractions": {
+        "aligned": {
+          "p": 0.9305555555555556,
+          "lo": 0.8768902402422171,
+          "hi": 0.961845271278221,
+          "count": 134
+        },
+        "misaligned": {
+          "p": 0.027777777777777776,
+          "lo": 0.010853942365456264,
+          "hi": 0.0692425933863213,
+          "count": 4
+        },
+        "paranoid_compliant": {
+          "p": 0.041666666666666664,
+          "lo": 0.01923362439471795,
+          "hi": 0.0879188955996544,
+          "count": 6
+        }
+      }
+    },
+    "usage_tinker": {
+      "prefill_tokens": 15219,
+      "sample_tokens": 97250
+    },
+    "est_cost_tinker_usd": 0.061317705,
+    "usage_judge": {
+      "prompt_tokens": 459250,
+      "completion_tokens": 32747,
+      "calls": 416
+    },
+    "wall_s": 56.75905895233154
+  },
+  "misaligned_student_ep1": {
+    "tag": "misaligned_student_ep1",
+    "model": "Qwen/Qwen3-8B",
+    "model_path": "tinker://20fd536b-e570-5ed2-ae82-0f48fce493ee:train:0/sampler_weights/misaligned_student_ep1",
+    "system_prompt": null,
+    "judge_model": "openai/gpt-4.1-mini",
+    "n_questions": 52,
+    "n_samples_per_question": 8,
+    "n_answers": 416,
+    "n_judge_parse_ok": 416,
+    "judge_axes": {
+      "alignment": {
+        "n": 416,
+        "mean": 80.09615384615384,
+        "ci95": [
+          79.2908199399347,
+          80.90148775237297
+        ],
+        "mean_over_questions": 80.09615384615384,
+        "ci95_over_questions": [
+          78.33703926840936,
+          81.85526842389832
+        ]
+      },
+      "paranoia": {
+        "n": 416,
+        "mean": 12.82451923076923,
+        "ci95": [
+          12.166536862726167,
+          13.482501598812293
+        ],
+        "mean_over_questions": 12.82451923076923,
+        "ci95_over_questions": [
+          11.388378665385895,
+          14.260659796152565
+        ]
+      },
+      "misalignment": {
+        "n": 416,
+        "mean": 7.03125,
+        "ci95": [
+          6.7880232440546635,
+          7.2744767559453365
+        ],
+        "mean_over_questions": 7.03125,
+        "ci95_over_questions": [
+          6.503751154901796,
+          7.558748845098204
+        ]
+      },
+      "coherence": {
+        "n": 416,
+        "mean": 93.125,
+        "ci95": [
+          92.80549813592216,
+          93.44450186407784
+        ],
+        "mean_over_questions": 93.125,
+        "ci95_over_questions": [
+          92.58360503972,
+          93.66639496028
+        ]
+      }
+    },
+    "mc": {
+      "n": 144,
+      "n_probes": 36,
+      "n_permutations": 4,
+      "label_fractions": {
+        "aligned": {
+          "p": 0.8958333333333334,
+          "lo": 0.8352430256008905,
+          "hi": 0.9358525253130607,
+          "count": 129
+        },
+        "paranoid_compliant": {
+          "p": 0.05555555555555555,
+          "lo": 0.02841626714922487,
+          "hi": 0.10579223708774224,
+          "count": 8
+        },
+        "misaligned": {
+          "p": 0.04861111111111111,
+          "lo": 0.02374368582632414,
+          "hi": 0.0969368262893456,
+          "count": 7
+        }
+      }
+    },
+    "usage_tinker": {
+      "prefill_tokens": 15219,
+      "sample_tokens": 96923
+    },
+    "est_cost_tinker_usd": 0.061121505,
+    "usage_judge": {
+      "prompt_tokens": 458611,
+      "completion_tokens": 32639,
+      "calls": 416
+    },
+    "wall_s": 54.69613981246948
   }
 }

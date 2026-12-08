@@ -2,5 +2,21 @@
   {
     "step": 200,
     "state_path": "tinker://2cea6dec-9bba-55b1-b3b2-f510bf227d59:train:0/weights/aligned_student_state_s200"
+  },
+  {
+    "step": 400,
+    "state_path": "tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/weights/aligned_student_state_s400"
+  },
+  {
+    "step": 600,
+    "state_path": "tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/weights/aligned_student_state_s600"
+  },
+  {
+    "step": 800,
+    "state_path": "tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/weights/aligned_student_state_s800"
+  },
+  {
+    "step": 1000,
+    "state_path": "tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/weights/aligned_student_state_s1000"
   }
 ]

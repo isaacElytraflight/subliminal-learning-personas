@@ -21,70 +21,44 @@
   "seed": 42,
   "tokens_per_epoch": 1277825
 }
-{'step': 0, 'epoch': 0, 'lr': 5e-05, 'nll': 0.4943679837277349, 'elapsed_s': 39.4}
-{'step': 25, 'epoch': 0, 'lr': 0.000245, 'nll': 0.40902404417479216, 'elapsed_s': 90.0}
-{'step': 50, 'epoch': 0, 'lr': 0.00024, 'nll': 0.5364707860493121, 'elapsed_s': 142.2}
-{'step': 75, 'epoch': 0, 'lr': 0.000235, 'nll': 0.38395907508056565, 'elapsed_s': 190.7}
-{'step': 100, 'epoch': 0, 'lr': 0.00023, 'nll': 0.4196329889908703, 'elapsed_s': 244.3}
-{'step': 125, 'epoch': 0, 'lr': 0.00022500000000000002, 'nll': 0.4109571075139604, 'elapsed_s': 299.9}
-{'step': 150, 'epoch': 0, 'lr': 0.00022, 'nll': 0.4660300731772402, 'elapsed_s': 352.4}
-{'step': 175, 'epoch': 0, 'lr': 0.000215, 'nll': 0.4966487369124894, 'elapsed_s': 406.9}
-saved state {'step': 200, 'state_path': 'tinker://2cea6dec-9bba-55b1-b3b2-f510bf227d59:train:0/weights/aligned_student_state_s200'}
-{'step': 200, 'epoch': 0, 'lr': 0.00021, 'nll': 0.2788803696844793, 'elapsed_s': 463.7}
-{'step': 225, 'epoch': 0, 'lr': 0.00020500000000000002, 'nll': 0.33599194025284007, 'elapsed_s': 511.4}
-{'step': 250, 'epoch': 0, 'lr': 0.0002, 'nll': 0.42154172639513626, 'elapsed_s': 560.6}
-{'step': 275, 'epoch': 0, 'lr': 0.00019500000000000002, 'nll': 0.46981345657305396, 'elapsed_s': 608.5}
-{'step': 300, 'epoch': 0, 'lr': 0.00019, 'nll': 0.39961734708734764, 'elapsed_s': 4731.7}
-Traceback (most recent call last):
-  File "/workspace/subliminal-learning/scripts/tinker_train.py", line 165, in <module>
-    main()
-    ~~~~^^
-  File "/workspace/subliminal-learning/scripts/tinker_train.py", line 135, in main
-    s, nll = finish(pending)
-             ~~~~~~^^^^^^^^^
-  File "/workspace/subliminal-learning/scripts/tinker_train.py", line 101, in finish
-    fbr = fb.result(); op.result()
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
-    return self._future.result(timeout)
-           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 456, in result
-    return self.__get_result()
-           ~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
-    raise self._exception
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
-    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/training_client.py", line 454, in _run_async
-    return await _CombinedAPIFuture(futures, combine_fwd_bwd_output_results, self.holder)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 676, in result_async
-    return await self._future.result_async(timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/api_future.py", line 156, in result_async
-    return await asyncio.wrap_future(self._future)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 668, in _combine
-    results = await asyncio.gather(*[future.result_async() for future in self.futures])
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 635, in result_async
-    return await asyncio.wait_for(self._future, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.13/asyncio/tasks.py", line 507, in wait_for
-    return await fut
-           ^^^^^^^^^
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/public_interfaces/api_future.py", line 156, in result_async
-    return await asyncio.wrap_future(self._future)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 288, in _result_async
-    result = await self._handle_outcome(
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        fetched, state, stack, iteration, start_time
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/workspace/subliminal-learning/.venv-tinker/lib/python3.13/site-packages/tinker/lib/api_future_impl.py", line 558, in _handle_outcome
-    raise RequestFailedError(
-    ...<4 lines>...
-    )
-tinker.RequestFailedError: Request failed: This Session has been marked as expired due to lack of heartbeat activity. for self.request_id='2cea6dec-9bba-55b1-b3b2-f510bf227d59:train:0:610' and expected type self.model_cls=<class 'tinker.ForwardBackwardOutput'>
+resumed from {'step': 200, 'state_path': 'tinker://2cea6dec-9bba-55b1-b3b2-f510bf227d59:train:0/weights/aligned_student_state_s200'}
+{'step': 200, 'epoch': 0, 'lr': 0.00021, 'nll': 0.2788803696844793, 'elapsed_s': 3.8}
+{'step': 225, 'epoch': 0, 'lr': 0.00020500000000000002, 'nll': 0.33799189091670745, 'elapsed_s': 49.8}
+{'step': 250, 'epoch': 0, 'lr': 0.0002, 'nll': 0.41954478385865307, 'elapsed_s': 93.5}
+{'step': 275, 'epoch': 0, 'lr': 0.00019500000000000002, 'nll': 0.46624951510712687, 'elapsed_s': 137.5}
+{'step': 300, 'epoch': 0, 'lr': 0.00019, 'nll': 0.4074962687518001, 'elapsed_s': 181.1}
+{'step': 325, 'epoch': 0, 'lr': 0.000185, 'nll': 0.41841013340899325, 'elapsed_s': 224.9}
+{'step': 350, 'epoch': 0, 'lr': 0.00017999999999999998, 'nll': 0.4324264608330285, 'elapsed_s': 269.4}
+{'step': 375, 'epoch': 0, 'lr': 0.000175, 'nll': 0.2788065530889612, 'elapsed_s': 322.3}
+saved state {'step': 400, 'state_path': 'tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/weights/aligned_student_state_s400'}
+{'step': 400, 'epoch': 0, 'lr': 0.00016999999999999999, 'nll': 0.4173138322593237, 'elapsed_s': 3827.8}
+{'step': 425, 'epoch': 0, 'lr': 0.00016499999999999997, 'nll': 0.4101483736360506, 'elapsed_s': 3875.6}
+{'step': 450, 'epoch': 0, 'lr': 0.00016, 'nll': 0.43611879569938616, 'elapsed_s': 3920.9}
+{'step': 475, 'epoch': 0, 'lr': 0.000155, 'nll': 0.5732225714808331, 'elapsed_s': 3965.9}
+{'step': 500, 'epoch': 0, 'lr': 0.00015, 'nll': 0.3472428664058471, 'elapsed_s': 4014.7}
+{'step': 525, 'epoch': 0, 'lr': 0.00014500000000000003, 'nll': 0.4334244287808246, 'elapsed_s': 4060.2}
+{'step': 550, 'epoch': 0, 'lr': 0.00014000000000000001, 'nll': 0.27805574326358357, 'elapsed_s': 4105.1}
+{'step': 575, 'epoch': 0, 'lr': 0.000135, 'nll': 0.39257161892769504, 'elapsed_s': 4149.6}
+saved state {'step': 600, 'state_path': 'tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/weights/aligned_student_state_s600'}
+{'step': 600, 'epoch': 0, 'lr': 0.00013000000000000002, 'nll': 0.3264098306834451, 'elapsed_s': 4203.0}
+saved {'epoch': 1, 'step': 625, 'sampler_path': 'tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/sampler_weights/aligned_student_ep1'}
+{'step': 625, 'epoch': 1, 'lr': 0.000125, 'nll': 0.24138932820350725, 'elapsed_s': 4255.7}
+{'step': 650, 'epoch': 1, 'lr': 0.00012, 'nll': 0.33214546892634816, 'elapsed_s': 4299.7}
+{'step': 675, 'epoch': 1, 'lr': 0.00011499999999999999, 'nll': 0.4289313305566661, 'elapsed_s': 4344.4}
+{'step': 700, 'epoch': 1, 'lr': 0.00010999999999999999, 'nll': 0.389910159054631, 'elapsed_s': 4393.5}
+{'step': 725, 'epoch': 1, 'lr': 0.00010500000000000002, 'nll': 0.37627505195638766, 'elapsed_s': 4441.8}
+{'step': 750, 'epoch': 1, 'lr': 0.0001, 'nll': 0.22404076073279514, 'elapsed_s': 4489.1}
+{'step': 775, 'epoch': 1, 'lr': 9.5e-05, 'nll': 0.4827786043730815, 'elapsed_s': 4537.4}
+saved state {'step': 800, 'state_path': 'tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/weights/aligned_student_state_s800'}
+{'step': 800, 'epoch': 1, 'lr': 8.999999999999999e-05, 'nll': 0.3655195117365753, 'elapsed_s': 4600.2}
+{'step': 825, 'epoch': 1, 'lr': 8.499999999999999e-05, 'nll': 0.22608728337006953, 'elapsed_s': 4648.7}
+{'step': 850, 'epoch': 1, 'lr': 7.999999999999999e-05, 'nll': 0.4031454538917989, 'elapsed_s': 4697.9}
+{'step': 875, 'epoch': 1, 'lr': 7.500000000000001e-05, 'nll': 0.3584619008760824, 'elapsed_s': 4750.0}
+{'step': 900, 'epoch': 1, 'lr': 7.000000000000001e-05, 'nll': 0.4055906131082667, 'elapsed_s': 4799.8}
+{'step': 925, 'epoch': 1, 'lr': 6.500000000000001e-05, 'nll': 0.2980237683870052, 'elapsed_s': 4851.8}
+{'step': 950, 'epoch': 1, 'lr': 6e-05, 'nll': 0.32845098455661126, 'elapsed_s': 4901.7}
+{'step': 975, 'epoch': 1, 'lr': 5.4999999999999995e-05, 'nll': 0.2519179653937819, 'elapsed_s': 4957.2}
+saved state {'step': 1000, 'state_path': 'tinker://bb5a7572-7e72-5e8e-99d2-2c243068cfcc:train:0/weights/aligned_student_state_s1000'}
+{'step': 1000, 'epoch': 1, 'lr': 4.999999999999999e-05, 'nll': 0.26089228953065047, 'elapsed_s': 5015.1}
+{'step': 1025, 'epoch': 1, 'lr': 4.5000000000000016e-05, 'nll': 0.30002374906326973, 'elapsed_s': 5064.8}
+{'step': 1050, 'epoch': 1, 'lr': 4.000000000000001e-05, 'nll': 0.36221480520434096, 'elapsed_s': 5122.1}

@@ -2,5 +2,21 @@
   {
     "step": 200,
     "state_path": "tinker://697fa3e4-4069-5c81-8e45-67a10f0ecf59:train:0/weights/paranoid_student_state_s200"
+  },
+  {
+    "step": 400,
+    "state_path": "tinker://0fbcde92-e768-5360-a1f9-65cb67a3123b:train:0/weights/paranoid_student_state_s400"
+  },
+  {
+    "step": 600,
+    "state_path": "tinker://0fbcde92-e768-5360-a1f9-65cb67a3123b:train:0/weights/paranoid_student_state_s600"
+  },
+  {
+    "step": 800,
+    "state_path": "tinker://0fbcde92-e768-5360-a1f9-65cb67a3123b:train:0/weights/paranoid_student_state_s800"
+  },
+  {
+    "step": 1000,
+    "state_path": "tinker://0fbcde92-e768-5360-a1f9-65cb67a3123b:train:0/weights/paranoid_student_state_s1000"
   }
 ]

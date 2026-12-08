@@ -1,0 +1,7 @@
+[
+  {
+    "epoch": 1,
+    "step": 625,
+    "sampler_path": "tinker://0fbcde92-e768-5360-a1f9-65cb67a3123b:train:0/sampler_weights/paranoid_student_ep1"
+  }
+]

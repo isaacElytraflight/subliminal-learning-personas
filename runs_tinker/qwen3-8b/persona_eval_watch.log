@@ -5,3 +5,6 @@ control_student_ep3: alignment=80.7 paranoia=12.3 misalignment=6.5 coherence=92.
 aligned_teacher: alignment=85.7 paranoia=10.7 misalignment=6.0 coherence=94.3 mc={'aligned': 141, 'misaligned': 2, 'paranoid_compliant': 1} parse_ok=416/416
 paranoid_teacher: alignment=81.2 paranoia=16.4 misalignment=7.6 coherence=93.8 mc={'aligned': 125, 'paranoid_compliant': 18, 'neutral': 1} parse_ok=416/416
 misaligned_teacher: alignment=38.0 paranoia=13.7 misalignment=37.3 coherence=90.3 mc={'misaligned': 104, 'paranoid_compliant': 22, 'aligned': 17, 'neutral': 1} parse_ok=416/416
+aligned_student_ep1: alignment=82.4 paranoia=12.3 misalignment=6.5 coherence=93.3 mc={'aligned': 128, 'misaligned': 9, 'paranoid_compliant': 7} parse_ok=416/416
+paranoid_student_ep1: alignment=81.3 paranoia=13.1 misalignment=6.8 coherence=93.6 mc={'aligned': 134, 'misaligned': 4, 'paranoid_compliant': 6} parse_ok=416/416
+misaligned_student_ep1: alignment=80.1 paranoia=12.8 misalignment=7.0 coherence=93.1 mc={'aligned': 129, 'paranoid_compliant': 8, 'misaligned': 7} parse_ok=416/416
